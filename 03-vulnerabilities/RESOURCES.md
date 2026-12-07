@@ -47,6 +47,12 @@ then apply with the tools that fit the program's scope and rate limits.
 - Payload classes: polyglots (GIF89a/PNG header + code), SVG/HTML stored XSS, .htaccess/web.config, path-traversal writes, parser-CVE files (ImageMagick/FFmpeg/ExifTool), PayloadsAllTheThings upload wordlists.
 - Writeups: "Hunting RCE via File Uploads" (DEV Community 2026) — payout ranges for upload-RCE vs SVG-XSS.
 
+## business-logic (logic-flaws)
+
+- OWASP A04 Insecure Design + WSTG 10-Business-Logic-Testing; "Business Logic Flaws: A Bug Hunter's Handbook" (InfoSec Write-ups) — tamper checklist (negative/fractional/zero/type-confusion, HPP, mass assignment, boolean flips).
+- Race conditions: PortSwigger "Smashing the state machine" (single-packet attack, 4-10x timing improvement), Burp Turbo Intruder `race-single-packet-attack`; TOCTOU on redeem/transfer/vote/checkout/one-time tokens.
+- HackerOne data: logic bugs = ~45% of payout dollars in crypto programs — highest ROI class that scanners miss.
+
 ## Other families (filled as each family is built)
 
-- business-logic, config, disclosure — sections appended per family with their OWASP references and top writeups.
+- config, disclosure — sections appended per family with their OWASP references and top writeups.
