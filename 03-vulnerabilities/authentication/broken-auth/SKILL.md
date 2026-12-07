@@ -17,7 +17,7 @@ Load `scope.json` via `scope-guard`; in-scope hosts only. Only your own test acc
 2. Password reset: request reset for your account; analyze token (length, entropy, expiry, single-use?); probe the confirm endpoint for rate limiting — if absent and token space small (timestamp-based), that is a lead. Try token reuse, token for other accounts (swap email/uid param), predictable tokens.
 3. OTP/2FA: blank code, `000000`, reused code, code from another session, response manipulation (change `success:false`→`true` client-side then replay), missing rate limit on verify endpoint (small space: 4-6 digits).
 4. Sessions: cookie flags (Secure/HttpOnly/SameSite), session id rotation at login (fixation), expiry/absolute timeout, logout invalidation server-side, concurrent sessions.
-5. JWT: decode (jwt.io/jwt_tool), check alg (none/RS256→HS256 confusion with public key as HMAC secret), weak secret (hashcat/john wordlist attack on your own token), missing exp, claims tampering (user_id/role).
+5. JWT: decode, check alg/claims/expiry — the full attack set (alg=none, RS256→HS256, weak secret, kid injection) lives in sub-skill `jwt-attacks`.
 6. Login: lockout policy, rate limit per IP vs per account (rotate via X-Forwarded-For only if policy allows), credential-stuffing surface (no generic error messages is the fix — verbose errors are a lead), default/weak creds on admin panels found in recon.
 7. Rank **Leads** with account-takeover impact hints in report + JSON.
 

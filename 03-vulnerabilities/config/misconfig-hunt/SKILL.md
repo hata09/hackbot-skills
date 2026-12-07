@@ -16,7 +16,7 @@ Load `scope.json` via `scope-guard`; in-scope hosts only, within rate limits. Ca
 1. Inputs: `outputs/recon/<D>/tech-fingerprint.json`, `live-hosts.txt`, `outputs/enumeration/<D>/open-ports.txt`, `discovered-paths.txt`.
 2. Headers/cookies baseline: diff against the checklist; flag missing CSP/HSTS on auth hosts, `Access-Control-Allow-Origin: *` + `Allow-Credentials: true`, reflected origins, missing cookie flags.
 3. CORS probes per API endpoint: evil origin, `null`, subdomain of target; check `Access-Control-Allow-Credentials` and whether response data is readable cross-origin (PoC: fetch from evil page context).
-4. Cache: deception (`/profile/me.css` style + `x-cache` headers), poisoning (unkeyed header/param on cacheable response; verify with a second request from a clean session; use marker payload, then let it expire / purge if possible).
+4. Cache: deception (`/profile/me.css` style + `x-cache` headers), poisoning (unkeyed header/param on cacheable response; verify with a second request from a clean session; use marker payload, then let it expire / purge if possible) — deep methodology in sub-skill `cache-attacks`.
 5. Cloud buckets: wordlist of bucket names × s3.amazonaws.com / storage.googleapis.com / blob.core.windows.net; check ListObjects permission (`?list-type=2`); via cloud_enum.
 6. Admin panels from port-surface/discovery: default creds (read-only login test), unauth dashboards.
 7. Misc: `TRACE`/`OPTIONS` methods, directory listing on discovered dirs, `.git`/`server-status` (handoff from content-discovery), debug endpoints (`?debug=1`, actuator).

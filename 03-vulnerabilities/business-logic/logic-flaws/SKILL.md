@@ -16,7 +16,7 @@ Load `scope.json` via `scope-guard`; in-scope hosts only, within rate limits. Ow
 1. Map money/state flows from `api-endpoints.txt` + JS: cart, checkout, payment, transfer, redeem, coupon, referral, vote, invite, subscription, refund → `logic-targets.txt`.
 2. Value tampering: for each numeric/boolean field in those requests, try `-100`, `0`, `0.5`, `null`, `""`, huge values, wrong currency, wrong type (`"price":"0"`), duplicated params (HPP), extra fields (mass assignment).
 3. Workflow: replay steps out of order, skip steps (call `confirm` before `init`), reuse completed steps, call the same step twice.
-4. Race conditions: pick state-changing endpoint; capture request; fire 10-50 concurrent copies (Turbo Intruder `race-single-packet-attack` or curl `&` loops with precise timing); success = multiple 200s where one should succeed (double redeem, double vote, double spend). Verify by checking state (balance/count) afterwards.
+4. Race conditions: pick state-changing endpoint; capture request; fire 10-50 concurrent copies; success = multiple 200s where one should succeed — deep technique in sub-skill `race-conditions` (single-packet attack). Verify by checking state (balance/count) afterwards.
 5. One-time tokens (reset, invite, verify): reuse after success, concurrent use.
 6. Rank **Leads** (flow, tamper/race, observed effect, financial impact estimate) in report + JSON.
 

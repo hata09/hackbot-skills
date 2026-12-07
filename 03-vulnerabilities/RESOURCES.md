@@ -15,7 +15,7 @@ then apply with the tools that fit the program's scope and rate limits.
 
 - OWASP Top 10 A07 Identification & Authentication Failures + WSTG 04-Authentication-Testing (v4.1) — the per-flow test matrix.
 - Classic paid writeups (HackerOne Hacktivity / HexBrain auth class): password-reset token brute force, OTP bypass via blank/reused code, 2FA response tampering, Uber passwordless signup ATO, session-cookie leaks.
-- Tools: jwt_tool (alg confusion, claim tampering), hashcat mode 16500 (JWT HS256 secret), ffuf for small-space OTP probing at low rate.
+- JWT (sub-skill `jwt-attacks`): OWASP JWT cheat sheet + PortSwigger JWT labs — alg=none, RS256→HS256, kid injection, jku/x5u, weak secret. Tools: jwt_tool, hashcat mode 16500 (own tokens only), ffuf for small-space OTP probing at low rate.
 
 ## injection (sqli, command-injection)
 
@@ -50,14 +50,14 @@ then apply with the tools that fit the program's scope and rate limits.
 ## business-logic (logic-flaws)
 
 - OWASP A04 Insecure Design + WSTG 10-Business-Logic-Testing; "Business Logic Flaws: A Bug Hunter's Handbook" (InfoSec Write-ups) — tamper checklist (negative/fractional/zero/type-confusion, HPP, mass assignment, boolean flips).
-- Race conditions: PortSwigger "Smashing the state machine" (single-packet attack, 4-10x timing improvement), Burp Turbo Intruder `race-single-packet-attack`; TOCTOU on redeem/transfer/vote/checkout/one-time tokens.
+- Race conditions (sub-skill `race-conditions`): PortSwigger "Smashing the state machine" (single-packet attack, 4-10x timing improvement), Burp Turbo Intruder `race-single-packet-attack`; TOCTOU on redeem/transfer/vote/checkout/one-time tokens.
 - HackerOne data: logic bugs = ~45% of payout dollars in crypto programs — highest ROI class that scanners miss.
 
 ## config (misconfig-hunt)
 
 - OWASP A02:2025 Security Misconfiguration (rose to #2 in 2025 ranking); WSTG config-management tests.
 - CORS: reflected-origin + credentials, null origin, wildcard-with-credentials.
-- Cache: PortSwigger "Web Cache Entanglement" paper (cache-key bugs, parameter cloaking, fat GET) + Web Cache Deception methodology; GitHub $10k fat-GET writeup.
+- Cache (sub-skill `cache-attacks`): PortSwigger "Web Cache Entanglement" paper (cache-key bugs, parameter cloaking, fat GET) + Web Cache Deception methodology; GitHub $10k fat-GET writeup; PortSwigger cache labs.
 - Cloud buckets: cloud_enum, naming-pattern wordlists; exposed admin panels + default creds via Shodan/Censys.
 - Tools: securityheaders.com, nuclei misconfig templates (detect-only).
 
