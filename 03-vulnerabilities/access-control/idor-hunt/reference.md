@@ -35,4 +35,4 @@ Load on demand.
 
 ## Best-in-field reading
 
-See `../../RESOURCES.md` (access-control section).
+See `../RESOURCES.md` (this family).

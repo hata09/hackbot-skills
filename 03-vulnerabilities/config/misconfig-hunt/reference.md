@@ -38,4 +38,4 @@ securityheaders.com / `curl -sI` for headers; cloud_enum; nuclei misconfig templ
 
 ## Best-in-field reading
 
-See `../../RESOURCES.md` (config section).
+See `../RESOURCES.md` (this family).

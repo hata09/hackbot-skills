@@ -1,0 +1,5 @@
+# RESOURCES — authentication (broken-auth, jwt-attacks)
+
+- OWASP Top 10 A07 + WSTG 04-Authentication-Testing (v4.1) — the per-flow test matrix.
+- Paid writeups (HackerOne Hacktivity / HexBrain auth class): password-reset token brute force, OTP bypass via blank/reused code, 2FA response tampering, Uber passwordless-signup ATO, session-cookie leaks.
+- JWT (sub-skill `jwt-attacks`): OWASP JWT cheat sheet + PortSwigger JWT labs — alg=none, RS256→HS256, kid injection, jku/x5u, weak secret. Tools: jwt_tool, hashcat mode 16500 (own tokens only), ffuf for small-space OTP at low rate.

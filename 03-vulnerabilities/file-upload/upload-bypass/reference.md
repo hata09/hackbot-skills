@@ -40,4 +40,4 @@ Load on demand. OWASP WSTG 10-Business-Logic/09 (Upload of Malicious Files) + 08
 
 ## Best-in-field reading
 
-See `../../RESOURCES.md` (file-upload section).
+See `../RESOURCES.md` (this family).

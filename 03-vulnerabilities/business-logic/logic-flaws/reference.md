@@ -33,4 +33,4 @@ Load on demand. OWASP A04 Insecure Design + WSTG 10-Business-Logic-Testing, CWE-
 
 ## Best-in-field reading
 
-See `../../RESOURCES.md` (business-logic section).
+See `../RESOURCES.md` (this family).

@@ -47,4 +47,4 @@ ${7*7}    {{7*7}}    <%= 7*7 %>    {7*7}    #{7*7}
 
 ## Best-in-field reading
 
-See `../../RESOURCES.md` (injection section).
+See `../RESOURCES.md` (this family).

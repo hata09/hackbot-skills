@@ -29,4 +29,4 @@ Load on demand. CWE-79, WSTG CLNT-01.. (DOM testing), PortSwigger DOM XSS labs.
 
 ## Best-in-field reading
 
-See `../../RESOURCES.md` (xss section).
+See `../RESOURCES.md` (this family).

@@ -32,4 +32,4 @@ Burp Repeater/Autorize for role-swap replay; ffuf for path variants (`-x` none, 
 
 ## Best-in-field reading
 
-See `../../RESOURCES.md` (access-control section).
+See `../RESOURCES.md` (this family).

@@ -24,4 +24,4 @@ Coupon/gift redeem, money transfer, vote/like, checkout/payment, inventory reser
 
 ## Best-in-field reading
 
-See `../../RESOURCES.md` (business-logic section).
+See `../RESOURCES.md` (this family).

@@ -41,4 +41,4 @@ Read-only blind SQLi with data access = High/Critical; error-based with version 
 
 ## Best-in-field reading
 
-See `../../RESOURCES.md` (injection section).
+See `../RESOURCES.md` (this family).

@@ -32,4 +32,4 @@ Load on demand. OWASP A02:2025 (exposure side), CWE-200/209/538/532.
 
 ## Best-in-field reading
 
-See `../../RESOURCES.md` (disclosure section).
+See `../RESOURCES.md` (this family).

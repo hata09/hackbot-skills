@@ -30,4 +30,4 @@ Load on demand. OWASP JWT cheat sheet + PortSwigger JWT labs (jwt.io, jwt_tool).
 
 ## Best-in-field reading
 
-See `../../RESOURCES.md` (authentication section).
+See `../RESOURCES.md` (this family).

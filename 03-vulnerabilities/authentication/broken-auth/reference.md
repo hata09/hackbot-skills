@@ -31,4 +31,4 @@ Load on demand. Maps to OWASP Top 10 A07 (Identification & Authentication Failur
 
 ## Best-in-field reading
 
-See `../../RESOURCES.md` (authentication section).
+See `../RESOURCES.md` (this family).

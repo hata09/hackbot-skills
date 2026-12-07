@@ -32,4 +32,4 @@ Load on demand. OWASP A05:2025 Injection (XSS folded in), CWE-79, WSTG INPV-01/0
 
 ## Best-in-field reading
 
-See `../../RESOURCES.md` (xss section).
+See `../RESOURCES.md` (this family).

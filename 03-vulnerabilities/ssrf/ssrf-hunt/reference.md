@@ -33,4 +33,4 @@ Blind SSRF (no reflection) = medium/low; internal service enumeration = high; cl
 
 ## Best-in-field reading
 
-See `../../RESOURCES.md` (ssrf section).
+See `../RESOURCES.md` (this family).
