@@ -1,0 +1,53 @@
+# report-write — Reference: report template, CVSS, severity mapping
+
+Load on demand.
+
+## Submission-ready report template (`report.md`)
+
+```markdown
+# <Title: bug class + location, e.g. "SQL injection in login allows auth bypass">
+
+## Summary
+2-3 lines: what the bug is, where, and the real-world impact.
+
+## Vulnerability details
+- URL: https://app.target.com/api/login
+- Parameter: username (JSON body)
+- HTTP method: POST
+- Type: SQL Injection (CWE-89)
+- Severity: Critical — CVSS v4.0: 9.x (vector string)
+
+## Steps to reproduce
+1. ... (self-tested: re-run exactly these steps before submitting)
+2. ...
+Each step references evidence: `evidence/01-request.md`, `evidence/01-response.md`, `evidence/01-login-page.png`
+
+## Proof of concept
+See `evidence/` (numbered in attack order) and `flow.md` for the request/page/action chain.
+Screenshots: `evidence/03-poc-screenshot.png`
+
+## Impact
+An unauthenticated attacker can:
+1. ...
+Affected users: ... Worst case: ...
+
+## Remediation
+1. Use parameterized queries / ORM bindings ...
+```
+
+## Rules that get reports paid
+
+- No PoC (screenshots + request/response + curl) → closed immediately.
+- Vague title ("SQLi found") → deprioritized. Title = class + location.
+- Test your own steps; non-reproducible → closed.
+- Severity must match the program's bounty table (`outputs/program/<slug>/checklist.json`); overestimating destroys credibility.
+
+## CVSS
+
+- Default: **CVSS v4.0** via the FIRST calculator (first.org/cvss/calculator/4.0) — current standard; record vector string.
+- Use v3.1 only if the program explicitly requires it. Never mix scores in one report.
+- Map severity to the program's bounty table before submitting.
+
+## Best-in-field reading
+
+See `../RESOURCES.md`.

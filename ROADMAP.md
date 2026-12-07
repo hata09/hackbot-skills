@@ -44,8 +44,11 @@ Phase doc: `02-enumeration/RESOURCES.md` — curated best-in-field resources for
 - ☐ `disclosure/info-leak` — sensitive data exposure, secrets in responses/bundles.
 
 ## 04-reporting
-- ☐ `triage-findings` — validate leads, eliminate false positives, deduplicate.
-- ☐ `report-write` — produce a submission-ready report (impact, PoC, CVSS, reproduction steps).
+- ● `triage-findings` — validate leads, eliminate false positives, deduplicate.
+- ● `report-write` — produce a submission-ready report (impact, PoC, CVSS, reproduction steps).
+- ● `evidence-capture` — sub-skill of `report-write`: per-finding folder with numbered request/response MD files + screenshots + ASCII flow graph (`flow.md`).
+
+Phase doc: `04-reporting/RESOURCES.md`. Output contract: `outputs/report/<program-slug>/<finding-id>/{report.md, flow.md, evidence/}` + `triage.md`/`triaged-findings.json`.
 
 ## Notes
 - Splitting is expected: any family growing beyond one bug class must be cut down.
