@@ -69,6 +69,13 @@ cd hackbot-skills
 vibe
 ```
 
+## Parallel agents
+
+See [RUNBOOK-parallel-agents.md](RUNBOOK-parallel-agents.md) for running several agents
+at once on labs or official programs: one repo copy per program, shared-clone vs
+per-agent-clone topologies, task envelopes (`tasks/pending|doing|done`), rate-limit
+budget split, lead merging by id, and the safety checklist.
+
 ## One repo copy per program
 
 This repo is designed to be **cloned once per program** (`git clone hackbot-skills <program-slug>`),
