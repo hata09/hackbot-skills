@@ -1,6 +1,6 @@
 # hackbot-skills
 
-A model-agnostic repository of **agent skills** for web bug bounty. Each skill is a portable instruction package that can be dropped into any agent framework (Claude Code, Mistral Vibe, DeepSeek, OpenAI, etc.) to help find and validate vulnerabilities in **in-scope, authorized** targets only.
+A model-agnostic repository of **agent skills** for web bug bounty. Each skill is a portable instruction package that can be dropped into any agent framework (Vibe CLI, Claude Code, DeepSeek, etc.) to help find and validate vulnerabilities in **in-scope, authorized** targets only.
 
 ## Philosophy
 
@@ -18,8 +18,10 @@ Skills here are built following the design principles from DEF CON 34 talks ("Re
 ```
 hackbot-skills/
 ├── README.md                  # This file
+├── AGENTS.md                  # Instructions auto-loaded by the Vibe CLI
 ├── DESIGN.md                  # Skill design charter (how to author a skill)
 ├── ROADMAP.md                 # Predefined list of skills by phase
+├── setup-skills.sh            # One-time: link phase folders into .agents/skills/
 ├── 00-program-rules/          # Reading, understanding and obeying program scope
 ├── 01-recon/                  # Passive and active reconnaissance
 ├── 02-enumeration/            # Subdomains, endpoints, params, tech stack
@@ -33,7 +35,8 @@ hackbot-skills/
 │   ├── business-logic/
 │   ├── config/
 │   └── disclosure/
-└── 04-reporting/              # Findings, PoCs, CVSS, report writing
+├── 04-reporting/              # Findings, PoCs, CVSS, report writing
+└── notes/                     # Session logs (endpoints tested, dead ends)
 ```
 
 ## Skill format
@@ -50,9 +53,14 @@ my-skill/
 
 At runtime the agent scans the skills directory, injects only `name` and `description` into the system prompt, and reads the skill body only when the task matches the description. Write descriptions accordingly: specific, action-oriented, with trigger phrases.
 
-## Usage
+## Setup (Vibe CLI on Linux)
 
-Point your agent framework's skills directory at this repo (e.g. `.claude/skills/`, a Vibe project, or your framework's equivalent) and describe the task. Skills activate when their description matches the task.
+```bash
+git clone git@github.com:luqmansmh/hackbot-skills.git
+cd hackbot-skills
+./setup-skills.sh    # creates .agents/skills/ symlinks (local-only, gitignored)
+vibe
+```
 
 ## Legal
 
