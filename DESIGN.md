@@ -60,6 +60,12 @@ Adapted from Haddix's skill design workflow:
 - **Portability:** skills run with nothing more than a shell; document optional tools.
 - **Outputs are contracts:** downstream skills depend on the output paths and schemas
   defined here. Change them consciously.
+- **No bloat:** keep `SKILL.md` lean — target ≤ ~120 lines (hard split at ~500, see
+  threshold below). Only `name` + `description` are injected at discovery time, so the
+  description must carry the trigger phrases. Deep detail belongs in `reference.md` /
+  `examples.md` (loaded on demand) or in a dedicated **sub-skill** that the main skill
+  invokes by name (e.g. `subdomain-discovery` → `subdomain-bruteforce`). Never pad a
+  SKILL.md with tool man-pages or long examples.
 
 ## 5. Naming
 

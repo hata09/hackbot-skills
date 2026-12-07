@@ -7,11 +7,14 @@ Predefined list of skills, by phase. Each entry becomes a skill folder. Status: 
 - ☐ `policy-summarize` — digest a bug bounty policy into an operational checklist (in-scope targets, forbidden techniques, bounty table).
 
 ## 01-recon
-- ☐ `passive-recon` — passive footprinting from a single domain (OSINT, certificates, search engines), no packets sent.
-- ☐ `subdomain-discovery` — subdomain enumeration (passive sources + active brute force where allowed).
-- ☐ `js-analysis` — JS analysis: endpoints (live/historical/unauthed), params, APIs, secrets, vulnerable functions, tech stack. Output: MD report + curl commands.
-- ☐ `historical-recon` — wayback/web archive mining for forgotten endpoints and parameters.
-- ☐ `tech-fingerprint` — detect tech stack, versions, known components, misconfigurations.
+- ● `passive-recon` — passive footprinting from a single domain (OSINT, certificates, search engines), no packets sent.
+- ● `subdomain-discovery` — subdomain enumeration (passive sources + active brute force where allowed).
+- ● `js-analysis` — JS analysis: endpoints (live/historical/unauthed), params, APIs, secrets, vulnerable functions, tech stack. Output: MD report + curl commands.
+- ● `historical-recon` — wayback/web archive mining for forgotten endpoints and parameters.
+- ● `tech-fingerprint` — detect tech stack, versions, known components, misconfigurations.
+- ● `subdomain-bruteforce` — sub-skill of `subdomain-discovery`: active DNS brute force (wordlists, permutations, wildcard filtering, rate limits).
+- ● `archive-deep-mine` — sub-skill of `historical-recon`: deep archive mining (waymore bodies, Common Crawl paging, OTX, archive-vs-live diff).
+- ● `js-secret-hunt` — sub-skill of `js-analysis`: secret extraction from JS with mandatory redaction.
 
 ## 02-enumeration
 - ☐ `content-discovery` — directory/file and content discovery against live hosts.
