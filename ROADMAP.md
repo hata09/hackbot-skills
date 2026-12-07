@@ -19,10 +19,14 @@ Predefined list of skills, by phase. Each entry becomes a skill folder. Status: 
 Phase doc: `01-recon/RESOURCES.md` — curated best-in-field resources (Haddix TBHM, NahamSec, TomNomNom, PortSwigger, per-discipline writeups) with the anti-FOMO rule: learn the methodology from top researchers, don't chase every new tool.
 
 ## 02-enumeration
-- ☐ `content-discovery` — directory/file and content discovery against live hosts.
-- ☐ `param-mining` — parameter discovery (JS-derived, archived params).
-- ☐ `api-enumeration` — API surface mapping, OpenAPI spec discovery, endpoint inventory.
-- ☐ `port-surface` — port/service scan summary focused on web-relevant exposure.
+- ● `content-discovery` — directory/file and content discovery against live hosts.
+- ● `param-mining` — parameter discovery (JS-derived, archived params).
+- ● `api-enumeration` — API surface mapping, OpenAPI spec discovery, endpoint inventory.
+- ● `port-surface` — port/service scan summary focused on web-relevant exposure.
+- ● `param-fuzzing` — sub-skill of `param-mining`: active hidden-param discovery (arjun/x8) on chosen endpoints.
+- ● `api-spec-hunt` — sub-skill of `api-enumeration`: OpenAPI/Swagger/GraphQL/Postman spec discovery.
+
+Phase doc: `02-enumeration/RESOURCES.md` — curated best-in-field resources for enumeration (anti-FOMO rule applies). Outputs contract: `outputs/enumeration/<D>/`, inputs from `outputs/recon/<D>/`.
 
 ## 03-vulnerabilities (by OWASP family)
 - ☐ `access-control/idor-hunt` — IDOR / BOLA hunting from endpoint inventories.
