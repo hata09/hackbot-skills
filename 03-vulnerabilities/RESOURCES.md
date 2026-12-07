@@ -40,6 +40,13 @@ then apply with the tools that fit the program's scope and rate limits.
 - Cloud metadata: AWS IMDS (v1 vs v2 PUT-token flow), GCP `Metadata-Flavor` header, Azure IMDS — Bug Bounty Playbook SSRF escalation path to criticals.
 - Tools: Burp Collaborator / interactsh / webhook.site for OOB, rbndr.us / 1u.ms for DNS rebinding, ffuf for param fuzzing.
 
+## file-upload (upload-bypass)
+
+- OWASP WSTG "Test Upload of Malicious Files" + Unrestricted File Upload cheat sheet; CWE-434.
+- Validation layers to attack in order: client-side JS → extension blacklist/whitelist → Content-Type → magic bytes → content inspection → size → filename sanitization.
+- Payload classes: polyglots (GIF89a/PNG header + code), SVG/HTML stored XSS, .htaccess/web.config, path-traversal writes, parser-CVE files (ImageMagick/FFmpeg/ExifTool), PayloadsAllTheThings upload wordlists.
+- Writeups: "Hunting RCE via File Uploads" (DEV Community 2026) — payout ranges for upload-RCE vs SVG-XSS.
+
 ## Other families (filled as each family is built)
 
-- file-upload, business-logic, config, disclosure — sections appended per family with their OWASP references and top writeups.
+- business-logic, config, disclosure — sections appended per family with their OWASP references and top writeups.
