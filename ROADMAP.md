@@ -1,0 +1,41 @@
+# Skill Roadmap
+
+Predefined list of skills, by phase. Each entry becomes a skill folder. Status: ☐ todo, ◐ drafting, ● done.
+
+## 00-program-rules
+- ☐ `scope-guard` — load program policy, extract scope (domains, wildcards, exclusions, rate limits), enforce it on every action.
+- ☐ `policy-summarize` — digest a bug bounty policy into an operational checklist (in-scope targets, forbidden techniques, bounty table).
+
+## 01-recon
+- ☐ `passive-recon` — passive footprinting from a single domain (OSINT, certificates, search engines), no packets sent.
+- ☐ `subdomain-discovery` — subdomain enumeration (passive sources + active brute force where allowed).
+- ☐ `js-analysis` — JS analysis: endpoints (live/historical/unauthed), params, APIs, secrets, vulnerable functions, tech stack. Output: MD report + curl commands.
+- ☐ `historical-recon` — wayback/web archive mining for forgotten endpoints and parameters.
+- ☐ `tech-fingerprint` — detect tech stack, versions, known components, misconfigurations.
+
+## 02-enumeration
+- ☐ `content-discovery` — directory/file and content discovery against live hosts.
+- ☐ `param-mining` — parameter discovery (JS-derived, archived params).
+- ☐ `api-enumeration` — API surface mapping, OpenAPI spec discovery, endpoint inventory.
+- ☐ `port-surface` — port/service scan summary focused on web-relevant exposure.
+
+## 03-vulnerabilities (by OWASP family)
+- ☐ `access-control/idor-hunt` — IDOR / BOLA hunting from endpoint inventories.
+- ☐ `access-control/broken-authz` — privilege boundary testing (horizontal/vertical).
+- ☐ `authentication/broken-auth` — auth flaws: session, tokens, password reset, OTP.
+- ☐ `injection/sqli` — SQL injection (error, boolean, time-based).
+- ☐ `injection/command-injection` — OS command and template injection.
+- ☐ `xss/dom-xss` and `xss/reflected-xss` — DOM/reflected XSS (split per charter).
+- ☐ `ssrf/ssrf-hunt` — SSRF and internal network interaction points.
+- ☐ `file-upload/upload-bypass` — upload filter bypass and exploitation paths.
+- ☐ `business-logic/logic-flaws` — API business logic abuse, race conditions, price/quantity tampering.
+- ☐ `config/misconfig-hunt` — security headers, CORS, cookies, cache poisoning/deception.
+- ☐ `disclosure/info-leak` — sensitive data exposure, secrets in responses/bundles.
+
+## 04-reporting
+- ☐ `triage-findings` — validate leads, eliminate false positives, deduplicate.
+- ☐ `report-write` — produce a submission-ready report (impact, PoC, CVSS, reproduction steps).
+
+## Notes
+- Splitting is expected: any family growing beyond one bug class must be cut down.
+- Each vulnerability skill consumes enumeration outputs (endpoint inventories, param lists) and produces `notes/` entries + leads.
