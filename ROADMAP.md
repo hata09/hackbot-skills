@@ -40,7 +40,7 @@ Phase doc: `02-enumeration/RESOURCES.md` — curated best-in-field resources for
 - ● `ssrf/ssrf-hunt` — SSRF and internal network interaction points.
 - ● `file-upload/upload-bypass` — upload filter bypass and exploitation paths.
 - ● `business-logic/logic-flaws` — API business logic abuse, race conditions, price/quantity tampering.
-- ☐ `config/misconfig-hunt` — security headers, CORS, cookies, cache poisoning/deception.
+- ● `config/misconfig-hunt` — security headers, CORS, cookies, cache poisoning/deception.
 - ☐ `disclosure/info-leak` — sensitive data exposure, secrets in responses/bundles.
 
 ## 04-reporting

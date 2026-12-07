@@ -53,6 +53,14 @@ then apply with the tools that fit the program's scope and rate limits.
 - Race conditions: PortSwigger "Smashing the state machine" (single-packet attack, 4-10x timing improvement), Burp Turbo Intruder `race-single-packet-attack`; TOCTOU on redeem/transfer/vote/checkout/one-time tokens.
 - HackerOne data: logic bugs = ~45% of payout dollars in crypto programs — highest ROI class that scanners miss.
 
+## config (misconfig-hunt)
+
+- OWASP A02:2025 Security Misconfiguration (rose to #2 in 2025 ranking); WSTG config-management tests.
+- CORS: reflected-origin + credentials, null origin, wildcard-with-credentials.
+- Cache: PortSwigger "Web Cache Entanglement" paper (cache-key bugs, parameter cloaking, fat GET) + Web Cache Deception methodology; GitHub $10k fat-GET writeup.
+- Cloud buckets: cloud_enum, naming-pattern wordlists; exposed admin panels + default creds via Shodan/Censys.
+- Tools: securityheaders.com, nuclei misconfig templates (detect-only).
+
 ## Other families (filled as each family is built)
 
-- config, disclosure — sections appended per family with their OWASP references and top writeups.
+- disclosure — sections appended per family with their OWASP references and top writeups.
