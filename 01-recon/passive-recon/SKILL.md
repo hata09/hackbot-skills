@@ -1,26 +1,28 @@
 ---
 name: passive-recon
-description: 100% passive footprinting of a root domain for a bug bounty program (OSINT, certificate transparency, public DNS, ASN, search engines) — no packets are ever sent to the target. Use at the very start of a session, right after scope-guard, when the task mentions "passive recon", "footprinting", "OSINT" or "map the organization".
+description: 100% passive footprinting of a root domain for a bug bounty program — certificate transparency, public DNS, ASN/IP ranges, light OSINT — without ever sending a packet to the target. Use at the very start of a session, right after scope-guard, when the task mentions "passive recon", "footprinting", "OSINT" or "map the organization".
 ---
 
-# passive-recon — Passive footprinting of the root domain
+# passive-recon
 
-- **What**: from a single root domain `D`, gather all public footprint without sending any traffic to the target — CT certificates, public DNS, ASN/IP ranges, light OSINT, related domains.
-- **Tools**: subfinder (passive), `amass intel -passive`, crt.sh, whois, dnsx (public resolvers only), search engines; optional Shodan/Censys keys. Install/usage: `reference.md`.
-- **Output**: `outputs/recon/<D>/passive-recon.md` + `passive-recon.json` + `ct-subdomains.txt`, plus a `notes/` entry.
+The goal is to know the organization before touching anything: who hosts them, what their certificates have already leaked, which IP ranges they own, who works there and what stack they talk about publicly. Certificate transparency logs expose subdomains and TLS services that are never linked from the main site; ASN lookups reveal cloud ranges and forgotten infrastructure; OSINT reveals technologies, internal hostnames and people. None of this requires a single packet to the target.
 
 ## Scope guard
 
-Load `scope-guard` rules first; refuse if `D` is not explicitly in scope. Strictly passive: only third-party services (crt.sh, public resolvers, search engines) may be queried — never the target's hosts.
+Load `scope-guard` rules first; refuse if the root domain `D` is not explicitly in scope. Strictly passive: only third-party services (crt.sh, public resolvers, whois, search engines, public APIs) may be queried — never the target's hosts. Obey any policy restriction on OSINT sources.
 
 ## Run
 
 1. Log `D` in `notes/session-<date>.md`; `mkdir -p outputs/recon/<D>/`.
-2. CT: crt.sh `%.D` → unique SANs → `ct-subdomains.txt`.
-3. `whois D` + dnsx A/NS/MX/TXT on `D` via public resolvers.
-4. ASN / IP ranges from root IPs via read-only sources (bgp.he.net, Team Cymru).
-5. Light OSINT dorks (`site:D`, `"@D"`, `filetype:pdf D`, `site:github.com D`) — log each dork used.
-6. `subfinder -d D -silent` + `amass intel -passive -d D`; merge with CT list (no resolution, no probing).
-7. Write the report + JSON; rank the most promising findings in a **Leads** section.
+2. Query crt.sh for `%.D`, extract unique SANs → `ct-subdomains.txt` (seeds for subdomain discovery).
+3. `whois D` + A/NS/MX/TXT/SPF/DMARC via public resolvers (`dnsx`); note providers (cloud, CDN, mail).
+4. From root IPs and NS, identify ASN and announced ranges via read-only sources (bgp.he.net, Team Cymru).
+5. OSINT dorks, one per line in `notes/`: `site:D`, `"@D"` (corporate emails), `filetype:pdf D`, `site:github.com "D"`, `D jira/confluence/okta`.
+6. `subfinder -d D -silent` and `amass intel -passive -d D`; merge with the CT list — no resolution, no probing.
+7. Write `passive-recon.md` + `passive-recon.json`; rank the cross-referenced findings (cert-revealed VPN/mail hosts, S3 buckets, employees posting internal tooling) in a **Leads** section.
 
-**Feeds**: `subdomain-discovery` (consumes `ct-subdomains.txt`, `passive-recon.json`).
+## Outputs
+
+Under `outputs/recon/<D>/`: `passive-recon.md` (report + Leads), `passive-recon.json` (`ips`, `asn`, `nameservers`, `mx`, `txt`, `cert_domains`, `related_domains`, `sources_used`), `ct-subdomains.txt`; append to `notes/`.
+
+**Feeds**: `subdomain-discovery` (`ct-subdomains.txt`, `passive-recon.json`). Tool install/usage: `reference.md`; concrete runs: `examples.md`.

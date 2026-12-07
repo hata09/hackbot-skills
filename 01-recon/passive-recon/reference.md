@@ -51,3 +51,7 @@ List configured vs missing sources with `subfinder -ls` / check the docs at docs
 
 - Allowed: crt.sh, whois servers, public DNS resolvers, search engines, public APIs, GitHub.
 - Forbidden in this skill: any HTTP/TCP/ICMP packet to IPs or hostnames belonging to the target. DNS resolution of the target's own names is borderline — prefer public resolvers and treat results as data, never probe the resolved hosts here.
+
+## Best-in-field reading
+
+See `../RESOURCES.md` for the curated list of top researchers and resources for this discipline (learn the methodology, not the hype).

@@ -44,3 +44,7 @@ For each `name + version` from tech-detect/whatweb, query NVD (`https://services
 - Keep request volume low: one GET per host for headers, plus template-based detect-only nuclei if the policy allows active scanning.
 - `whatweb -a 1` is passive (headers only) — prefer it when the policy is restrictive; `-a 3` sends extra probes.
 - Dedupe hosts before scanning; skip hosts already fingerprinted per `notes/`.
+
+## Best-in-field reading
+
+See `../RESOURCES.md` for the curated list of top researchers and resources for this discipline (learn the methodology, not the hype).

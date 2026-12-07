@@ -42,3 +42,7 @@ httpx -l subdomains-resolved.txt -status-code -title -tech-detect \
   -follow-redirects -threads 50 -timeout 10 \
   -o live-hosts.txt -json -o live-hosts.json
 ```
+
+## Best-in-field reading
+
+See `../RESOURCES.md` for the curated list of top researchers and resources for this discipline (learn the methodology, not the hype).

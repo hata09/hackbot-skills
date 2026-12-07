@@ -46,3 +46,7 @@ comm -23 <(sed 's/?.*//' archived-urls-inscope.txt | sort -u) \
 ```
 
 `archived-not-live.txt` is often the best lead list: endpoints removed from navigation but still deployed.
+
+## Best-in-field reading
+
+See `../RESOURCES.md` for the curated list of top researchers and resources for this discipline (learn the methodology, not the hype).

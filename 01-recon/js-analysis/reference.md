@@ -45,3 +45,7 @@ rg -nE 'location\.(hash|search|href)|URLSearchParams|postMessage' app.js
 - **Batch mode**: loop over files, aggregate with `sort -u`; log per-file counts in `notes/` so files are not re-processed.
 - **Secret handling**: pipe SecretFinder/rg output through a redactor, e.g. keep only `match | file | line` with the matched value replaced by `REDACTED`. Never paste raw tokens/keys into `outputs/` or `notes/`.
 - **Rate limits**: when downloading many JS files from live hosts, keep `-threads` modest (10-25) and honor the program's rate limit; prefer archived JS (passive) when available.
+
+## Best-in-field reading
+
+See `../RESOURCES.md` for the curated list of top researchers and resources for this discipline (learn the methodology, not the hype).

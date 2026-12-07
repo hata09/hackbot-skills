@@ -16,6 +16,8 @@ Predefined list of skills, by phase. Each entry becomes a skill folder. Status: 
 - ● `archive-deep-mine` — sub-skill of `historical-recon`: deep archive mining (waymore bodies, Common Crawl paging, OTX, archive-vs-live diff).
 - ● `js-secret-hunt` — sub-skill of `js-analysis`: secret extraction from JS with mandatory redaction.
 
+Phase doc: `01-recon/RESOURCES.md` — curated best-in-field resources (Haddix TBHM, NahamSec, TomNomNom, PortSwigger, per-discipline writeups) with the anti-FOMO rule: learn the methodology from top researchers, don't chase every new tool.
+
 ## 02-enumeration
 - ☐ `content-discovery` — directory/file and content discovery against live hosts.
 - ☐ `param-mining` — parameter discovery (JS-derived, archived params).
