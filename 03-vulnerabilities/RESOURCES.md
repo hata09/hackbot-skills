@@ -33,6 +33,13 @@ then apply with the tools that fit the program's scope and rate limits.
 - DOM XSS: source→sink tracing (location.hash/search, postMessage, referrer, cookie, window.name → innerHTML/eval/document.write/location), DOM Invader (Burp) automates it, js-beautify + rg for manual tracing.
 - Writeups: paid reflected + DOM XSS reports on Hacktivity; CSP-bypass writeups (script gadgets).
 
+## ssrf (ssrf-hunt)
+
+- OWASP A10 SSRF + WSTG INPV-19; PayloadsAllTheThings "Server Side Request Forgery" — bypass wordlists (decimal/hex/octal IPs, nip.io, redirect chains, gopher/file schemes).
+- Orange Tsai's URL-parser-confusion research — filter vs HTTP-client parser mismatches (`@`, backslashes).
+- Cloud metadata: AWS IMDS (v1 vs v2 PUT-token flow), GCP `Metadata-Flavor` header, Azure IMDS — Bug Bounty Playbook SSRF escalation path to criticals.
+- Tools: Burp Collaborator / interactsh / webhook.site for OOB, rbndr.us / 1u.ms for DNS rebinding, ffuf for param fuzzing.
+
 ## Other families (filled as each family is built)
 
-- ssrf, file-upload, business-logic, config, disclosure — sections appended per family with their OWASP references and top writeups.
+- file-upload, business-logic, config, disclosure — sections appended per family with their OWASP references and top writeups.

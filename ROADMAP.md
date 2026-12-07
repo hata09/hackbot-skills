@@ -37,7 +37,7 @@ Phase doc: `02-enumeration/RESOURCES.md` — curated best-in-field resources for
 - ● `injection/sqli` — SQL injection (error, boolean, time-based).
 - ● `injection/command-injection` — OS command and template injection.
 - ● `xss/dom-xss` and `xss/reflected-xss` — DOM/reflected XSS (split per charter).
-- ☐ `ssrf/ssrf-hunt` — SSRF and internal network interaction points.
+- ● `ssrf/ssrf-hunt` — SSRF and internal network interaction points.
 - ☐ `file-upload/upload-bypass` — upload filter bypass and exploitation paths.
 - ☐ `business-logic/logic-flaws` — API business logic abuse, race conditions, price/quantity tampering.
 - ☐ `config/misconfig-hunt` — security headers, CORS, cookies, cache poisoning/deception.
