@@ -5,6 +5,7 @@ Predefined list of skills, by phase. Each entry becomes a skill folder. Status: 
 ## 00-program-rules
 - ● `scope-guard` — load program policy, extract scope (domains, wildcards, exclusions, rate limits), enforce it on every action.
 - ● `policy-summarize` — digest a bug bounty policy into an operational checklist (in-scope targets, forbidden techniques, bounty table).
+- ● `session-resume` — cross-session/agent resume: reload scope, scan outputs/ + notes/, emit a session brief; sub-agent handoffs via file-path contracts (tasks/pending|done).
 
 Phase doc: `00-program-rules/RESOURCES.md`. Output contract: `outputs/program/<slug>/` (`scope.json` + `scope.md`, `policy-checklist.md` + `checklist.json`), consumed by every other phase's scope guard.
 
