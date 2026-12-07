@@ -25,6 +25,14 @@ then apply with the tools that fit the program's scope and rate limits.
 - SSTI: engine-detection polyglots (`${7*7}`, `{{7*7}}`, `<%=7*7%>`) + PayloadsAllTheThings SSTI.
 - Writeups: high-payout SQLi reports on Hacktivity (TalkTalk, Heartland-class impact arguments).
 
+## xss (reflected-xss, dom-xss)
+
+- OWASP A05:2025 Injection (XSS folded in) + WSTG INPV (reflected) / CLNT (DOM) + PortSwigger XSS labs.
+- Context-aware payloads: reflection context (HTML body / attribute / JS string / URL / comment) decides the escape — scanners reflect, humans exploit.
+- Tools: gf (`gf xss`), qsreplace + httpx `-mr` for marker reflection, XSS polyglots (PayloadsAllTheThings), Burp Collaborator / XSS Hunter / interactsh for blind XSS, Google CSP Evaluator for policy bypasses (whitelisted-domain JSONP gadgets, unsafe-inline).
+- DOM XSS: source→sink tracing (location.hash/search, postMessage, referrer, cookie, window.name → innerHTML/eval/document.write/location), DOM Invader (Burp) automates it, js-beautify + rg for manual tracing.
+- Writeups: paid reflected + DOM XSS reports on Hacktivity; CSP-bypass writeups (script gadgets).
+
 ## Other families (filled as each family is built)
 
-- xss, ssrf, file-upload, business-logic, config, disclosure — sections appended per family with their OWASP references and top writeups.
+- ssrf, file-upload, business-logic, config, disclosure — sections appended per family with their OWASP references and top writeups.
