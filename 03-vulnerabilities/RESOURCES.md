@@ -61,6 +61,10 @@ then apply with the tools that fit the program's scope and rate limits.
 - Cloud buckets: cloud_enum, naming-pattern wordlists; exposed admin panels + default creds via Shodan/Censys.
 - Tools: securityheaders.com, nuclei misconfig templates (detect-only).
 
-## Other families (filled as each family is built)
+## disclosure (info-leak)
 
-- disclosure — sections appended per family with their OWASP references and top writeups.
+- OWASP A02:2025 (exposure) + WSTG info-gathering; CWE-200/209/532/538.
+- Classes: secrets in JS (SecretFinder/TruffleHog/gitleaks), source maps (`.js.map`), exposed VCS dirs (git-dumper), stack traces, internal data in headers/bodies, public-repo secrets, user enumeration via response diffs.
+- Writeups: paid reports for exposed .git / S3 / source maps on Hacktivity — note how impact was argued (what the leak unlocked).
+
+All 03 families are now covered — this file is complete.
