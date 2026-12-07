@@ -62,6 +62,32 @@ cd hackbot-skills
 vibe
 ```
 
+## Testing the skills on labs
+
+The library is lab-ready. Before the first run:
+
+1. `./setup-skills.sh` — symlink the phase folders into `.agents/skills/`.
+2. Install the tools you need (per-skill `reference.md` files carry the `go install` / `pip` / `apt` commands; Go `>= 1.22` is the common base).
+3. Declare the lab as a "program": write `outputs/program/<lab-slug>/scope.json` so `scope-guard` has something to enforce. Minimal lab policy:
+
+```json
+{
+  "program": "portswigger-academy",
+  "policy_url": "local lab",
+  "scope_date": "2026-01-01",
+  "in_scope": [{ "asset": "127.0.0.1", "type": "host" }, { "asset": "localhost", "type": "host" }],
+  "out_of_scope": [],
+  "exclusions": [],
+  "rate_limits": { "req_per_sec": 100, "note": "local lab, no limit" },
+  "forbidden_techniques": [],
+  "testing_rules": { "accounts": "lab accounts only" },
+  "safe_harbor": "authorized lab",
+  "loaded_at": "2026-01-01T00:00:00Z"
+}
+```
+
+Good first labs: PortSwigger Web Security Academy (per-topic, matches the `03-vulnerabilities` families), DVWA / Juice Shop (local Docker), HackTheBox Sherlocks/starting points. Run one skill at a time per lab, and let `notes/` + `outputs/` accumulate — that is exactly what the output contracts are for.
+
 ## Legal
 
 For use **only** on programs with an explicit, active bug bounty policy and strictly within the defined scope. Each session should start with the `00-program-rules` skills to load and enforce scope boundaries.
