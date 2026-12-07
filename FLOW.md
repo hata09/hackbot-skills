@@ -14,7 +14,8 @@ at a time, and lets the output contracts carry the context — no re-fetching.
                   js-analysis ─────────► {js-endpoints.txt, js-params.txt, js-secrets.txt, dom sinks}
                   tech-fingerprint ────► {tech-fingerprint.json}
                                     │
-02-enumeration    content-discovery ─► outputs/enumeration/<D>/{discovered-paths.txt, sensitive-hits.txt}
+02-enumeration    app-mapping ────────► outputs/enumeration/<D>/{app-map.md/.json, role-matrix.json, flows.md, services.md, features.txt}
+                  content-discovery ─► {discovered-paths.txt, sensitive-hits.txt}
                   param-mining ───────► {params-all.txt, params-per-endpoint.txt, fuzz-targets.txt}
                   api-enumeration ────► {api-endpoints.txt, api-specs.txt, api-unauth.txt}
                   port-surface ───────► {open-ports.txt, services.txt}

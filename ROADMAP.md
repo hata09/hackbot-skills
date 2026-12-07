@@ -25,6 +25,7 @@ Phase doc: `01-recon/RESOURCES.md` — curated best-in-field resources (Haddix T
 - ● `param-mining` — parameter discovery (JS-derived, archived params).
 - ● `api-enumeration` — API surface mapping, OpenAPI spec discovery, endpoint inventory.
 - ● `port-surface` — port/service scan summary focused on web-relevant exposure.
+- ● `app-mapping` — understand the app: features, role matrix, ASCII workflow graphs, service map, data flows; emits the first ranked leads.
 - ● `param-fuzzing` — sub-skill of `param-mining`: active hidden-param discovery (arjun/x8) on chosen endpoints.
 - ● `api-spec-hunt` — sub-skill of `api-enumeration`: OpenAPI/Swagger/GraphQL/Postman spec discovery.
 
