@@ -27,3 +27,7 @@ Install/usage for deep archive mining. Load on demand. All passive: traffic goes
            <(sed 's/?.*//' live-urls.txt | sort -u) > archived-not-live.txt
   ```
 - Merge everything into the parent's `archived-urls.txt` (lowercase, dedupe); never re-query an archive already logged in `notes/`.
+
+## Best-in-field reading
+
+See `../RESOURCES.md` for the curated list of top researchers and resources for this discipline (learn the methodology, not the hype).

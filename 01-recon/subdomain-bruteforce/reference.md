@@ -28,3 +28,7 @@ Install/usage for the active brute-force stack. Load on demand.
 - **Permutation pass**: after the base wordlist resolves, run alterx/dnsgen on the *found* subdomains — real names cluster (e.g. `api` → `api-dev`, `api2`).
 - **Wordlist hygiene**: lowercase, strip trailing dots, dedupe: `tr '[:upper:]' '[:lower:]' < wl.txt | sed 's/\.$//' | sort -u`.
 - All of this is ACTIVE recon — the parent skill must have confirmed the policy allows it before you run anything here.
+
+## Best-in-field reading
+
+See `../RESOURCES.md` for the curated list of top researchers and resources for this discipline (learn the methodology, not the hype).

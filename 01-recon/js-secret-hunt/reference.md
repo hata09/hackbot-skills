@@ -42,3 +42,7 @@ Apply it to SecretFinder/rg/trufflehog output BEFORE writing to `js-secrets.txt`
 - Minified bundles: run SecretFinder on the raw file; run rg with `-o` for matches only.
 - High-entropy strings from TruffleHog need manual confirmation — record only confirmed types.
 - If a secret looks live, note `type | host | file` so phase 03/04 can validate it through an authorized channel — do not test it yourself here.
+
+## Best-in-field reading
+
+See `../RESOURCES.md` for the curated list of top researchers and resources for this discipline (learn the methodology, not the hype).

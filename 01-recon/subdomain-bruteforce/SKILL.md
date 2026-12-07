@@ -7,6 +7,8 @@ description: Sub-skill of subdomain-discovery — active DNS brute force of an i
 
 **What**: generate and resolve candidate subdomains actively, filter wildcard noise, merge into `subdomains-resolved.txt`.
 
+**Outputs**: written into the parent's dir `outputs/recon/<D>/` — `brute-base.txt`, `brute-perms.txt`, merged `subdomains-resolved.txt`; counts logged in `notes/`.
+
 ## Scope guard
 
 Run only if `subdomain-discovery` logged that active brute force is allowed for `D` (in scope, policy permits, rate limit known). Otherwise refuse.

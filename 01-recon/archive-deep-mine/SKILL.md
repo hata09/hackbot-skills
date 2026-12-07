@@ -7,6 +7,8 @@ description: Sub-skill of historical-recon — deep archive mining (waymore resp
 
 **What**: extract more URLs and archived response bodies from archives for in-scope hosts, then diff archived vs live endpoints.
 
+**Outputs**: merged into the parent's dir `outputs/recon/<D>/` — `archived-urls.txt`, `archived-not-live.txt`, `archived-body-hits.txt`; counts logged in `notes/`.
+
 ## Scope guard
 
 In-scope hosts only (per `scope-guard`). All fetches go to archives (archive.org, Common Crawl, OTX), never to the target — fully passive.
