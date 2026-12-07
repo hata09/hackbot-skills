@@ -31,8 +31,8 @@ Phase doc: `01-recon/RESOURCES.md` — curated best-in-field resources (Haddix T
 Phase doc: `02-enumeration/RESOURCES.md` — curated best-in-field resources for enumeration (anti-FOMO rule applies). Outputs contract: `outputs/enumeration/<D>/`, inputs from `outputs/recon/<D>/`.
 
 ## 03-vulnerabilities (by OWASP family)
-- ☐ `access-control/idor-hunt` — IDOR / BOLA hunting from endpoint inventories.
-- ☐ `access-control/broken-authz` — privilege boundary testing (horizontal/vertical).
+- ● `access-control/idor-hunt` — IDOR / BOLA hunting from endpoint inventories.
+- ● `access-control/broken-authz` — privilege boundary testing (horizontal/vertical).
 - ☐ `authentication/broken-auth` — auth flaws: session, tokens, password reset, OTP.
 - ☐ `injection/sqli` — SQL injection (error, boolean, time-based).
 - ☐ `injection/command-injection` — OS command and template injection.
