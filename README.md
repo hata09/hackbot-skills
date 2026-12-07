@@ -62,6 +62,15 @@ cd hackbot-skills
 vibe
 ```
 
+## One repo copy per program
+
+This repo is designed to be **cloned once per program** (`git clone hackbot-skills <program-slug>`),
+so `notes/` and `outputs/` stay program-specific. At the start of each program, hand the agent
+the onboarding prompt `prompts/program-onboarding.md` (fill in policy URL, handle, contact email,
+known specifics): it drives `scope-guard` + `policy-summarize` to produce `outputs/program/<slug>/`
+— including program-mandated options like a custom `User-Agent`, identifying headers, and
+structured rate limits (global / scanner / per-host rps + burst) that every tool run must apply.
+
 ## Testing the skills on labs
 
 The library is lab-ready. Before the first run:

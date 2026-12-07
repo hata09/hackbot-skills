@@ -23,9 +23,19 @@ Load on demand.
   ],
   "out_of_scope": ["target.com/blog", "docs.target.com"],
   "exclusions": ["Hosted on AWS S3 / third-party CDN"],
-  "rate_limits": { "req_per_sec": 50, "note": "no automated scanners above 10 rps" },
+  "rate_limits": {
+    "global_rps": 50,
+    "scanner_rps": 10,
+    "per_host_rps": 5,
+    "burst": 20,
+    "note": "no automated scanners above 10 rps; back off on 429/503"
+  },
+  "custom_headers": {
+    "User-Agent": "BountyHunter Research (contact: you@example.com)",
+    "X-BugBounty": "yourhandle"
+  },
   "forbidden_techniques": ["DoS", "social engineering", "physical", "malware", "scanner-only reports"],
-  "testing_rules": { "accounts": "create your own; no test-account credentials shared", "header": "send X-BugBounty: <handle>" },
+  "testing_rules": { "accounts": "create your own; no test-account credentials shared" },
   "safe_harbor": "good-faith testing per policy section X",
   "loaded_at": "ISO-8601"
 }
@@ -41,9 +51,18 @@ Load on demand.
 
 Wildcard semantics to record explicitly: does `*.target.com` include `a.b.target.com` (multi-level)? Is `target.com` itself included? Some programs scope only `*.target.com` and exclude the apex — read the policy line carefully and note the interpretation in `scope.md`.
 
+## Program-mandated options (custom UA, headers, rate limits)
+
+Some programs require specific traffic attributes — these live in `scope.json` and every tool run must apply them:
+
+- `custom_headers` (e.g. mandated `User-Agent`, `X-BugBounty` handle header): apply to ALL requests — curl `-H`, ffuf `-H`, httpx `-H` (or `-ua` where supported), naabu/nuclei config, Burp match/replace rule.
+- `rate_limits`: `global_rps` overall cap, `scanner_rps` for automated tools, `per_host_rps`, `burst`; map to tool flags: ffuf `-rate`, naabu `-rate`, httpx `-threads`/`-rate`, sqlmap `--threads` + delay, arjun `-t`/`-d`.
+- On 429/503: back off immediately, log it, slow down.
+
 ## Enforcement mechanics
 
 - Every other skill starts with: load `outputs/program/<slug>/scope.json`, match the target host per the rules above, refuse on no-match.
+- Apply `custom_headers` and `rate_limits` to every tool invocation of the session.
 - Log each check in `notes/session-<date>.md`: `host -> IN/OUT (rule)`.
 - Scope checks are cheap; never skip them because "we checked before" — re-verify when the target host changes.
 

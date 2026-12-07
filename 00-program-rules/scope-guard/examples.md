@@ -18,9 +18,13 @@ cat > outputs/program/target-program/scope.json <<'EOF'
   ],
   "out_of_scope": ["status.target.com (third-party status page)"],
   "exclusions": ["any subdomain resolving to third-party SaaS/CDN"],
-  "rate_limits": { "req_per_sec": 50, "note": "automated scanning capped at 10 rps, send X-BugBounty header" },
+  "rate_limits": { "global_rps": 50, "scanner_rps": 10, "per_host_rps": 5, "burst": 20, "note": "back off on 429/503" },
+  "custom_headers": {
+    "User-Agent": "BountyHunter Research (contact: you@example.com)",
+    "X-BugBounty": "yourhandle"
+  },
   "forbidden_techniques": ["DoS", "social engineering", "physical access", "scanner-only reports without PoC"],
-  "testing_rules": { "accounts": "self-registered only", "header": "X-BugBounty: yourhandle" },
+  "testing_rules": { "accounts": "self-registered only" },
   "safe_harbor": "good-faith testing within policy; stop on request",
   "loaded_at": "2025-06-10T09:00:00Z"
 }

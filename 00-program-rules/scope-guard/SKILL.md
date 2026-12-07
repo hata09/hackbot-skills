@@ -10,7 +10,7 @@ The program's policy is the binding text — everything else is interpretation. 
 ## Run
 
 1. Get the policy URL/file from the operator (never guess a program). Fetch/read it; record the policy version/date and source URL.
-2. Extract into structured form: program slug, in-scope assets (domain / URL / wildcard `*.x` / IP range / mobile app, each with eligibility notes), out-of-scope list, exclusions, rate limits, forbidden techniques (DoS, automated-scanner caps, social engineering, physical), testing rules (test accounts, identifying headers), safe harbor, disclosure rules.
+2. Extract into structured form: program slug, in-scope assets (domain / URL / wildcard `*.x` / IP range / mobile app, each with eligibility notes), out-of-scope list, exclusions, rate limits (global/scanner/per-host rps + burst), **program-mandated custom headers (User-Agent, identifying headers)**, forbidden techniques (DoS, automated-scanner caps, social engineering, physical), testing rules (test accounts), safe harbor, disclosure rules. Every tool run of the session must apply the custom headers and respect the rate limits.
 3. Write `scope.json` (machine-readable) + `scope.md` (human-readable summary) — schemas in `reference.md`.
 4. Enforcement from now on: before ANY action on a host, match it against `scope.json` using the decision rules in `reference.md` (exact match → wildcard → exclusions → refuse). Log each scope check in `notes/session-<date>.md`.
 5. If scope changes mid-session (program updates the policy), re-run this skill and note the new scope date.
