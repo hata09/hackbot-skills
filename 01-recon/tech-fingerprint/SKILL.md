@@ -18,7 +18,7 @@ Load `scope-guard` first; in-scope hosts only (input `live-hosts.txt`). Few requ
 3. Headers + cookies via `curl -sI`: CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, COOP/CORP; `Set-Cookie` flags (Secure/HttpOnly/SameSite).
 4. WAF/CDN via header signatures (`cf-ray`, `x-amz-cf-id`, akamai/fastly markers), detect-only nuclei tech/waf templates, and favicon md5 → Shodan hash lookup.
 5. Map each component+version → CVEs (NVD / GitHub advisories); record CVE ids.
-6. Rank **Leads** (outdated components with public exploits, missing headers on sensitive hosts, WAF identified for bypass planning).
+6. Rank **Leads** (lead schema: DESIGN.md) (outdated components with public exploits, missing headers on sensitive hosts, WAF identified for bypass planning).
 
 ## Outputs
 

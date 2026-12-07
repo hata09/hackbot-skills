@@ -19,7 +19,7 @@ Load `scope-guard` first; only explicitly in-scope hosts. Fetching live JS is ac
 4. Extract endpoints + params with xnLinkFinder/LinkFinder → `js-endpoints.txt`, `js-params.txt`; grep `fetch(`/`axios` and `/api/`-style paths.
 5. Secrets → delegate to `js-secret-hunt` (redacted output only).
 6. Grep DOM sinks and trace their sources → candidates for `xss/dom-xss`.
-7. Emit ready-to-run curl commands for the top endpoints; rank **Leads** in the report + JSON.
+7. Emit ready-to-run curl commands for the top endpoints; rank **Leads** (lead schema: DESIGN.md) in the report + JSON.
 
 ## Outputs
 

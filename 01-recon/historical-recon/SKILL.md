@@ -18,7 +18,7 @@ Load `scope-guard` first; mine archives only for explicitly in-scope hosts. Arch
 3. Keep only in-scope hosts → `archived-urls-inscope.txt`.
 4. Extract the interesting tail: backup/config files (`.bak`, `.zip`, `.sql`, `.env`, `.yml`...), admin-ish paths (`/admin`, `/backup`, `/.git`, `/debug`), URLs with query strings → `archived-urls-filtered.txt`; unique param names → `archived-params.txt`; `.js` URLs → `archived-js.txt`.
 5. Deep pass (archived response bodies, Common Crawl paging) → delegate to `archive-deep-mine`.
-6. Diff archive vs live (`comm -23`) → `archived-not-live.txt`; rank **Leads** in the report + JSON.
+6. Diff archive vs live (`comm -23`) → `archived-not-live.txt`; rank **Leads** (lead schema: DESIGN.md) in the report + JSON.
 
 ## Outputs
 

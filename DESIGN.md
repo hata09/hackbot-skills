@@ -60,6 +60,17 @@ Adapted from Haddix's skill design workflow:
 - **Portability:** skills run with nothing more than a shell; document optional tools.
 - **Outputs are contracts:** downstream skills depend on the output paths and schemas
   defined here. Change them consciously.
+- **Lead schema (all phases):** every lead emitted in a `*-leads.json` or a **Leads**
+  section follows this shape, so agents can rank and hand off mechanically:
+  ```json
+  { "id": "L-001", "title": "...", "source_skill": "subdomain-discovery",
+    "host": "api.target.com", "endpoint": "/api/users/{id}",
+    "auth_required": "none|user|admin", "score": 0, "confidence": "high|medium|low",
+    "why": "one-line rationale", "evidence": "outputs/... ref", "next_skill": "idor-hunt" }
+  ```
+  Scoring rubric (0-100): `auth_required=none` on a sensitive path +30; admin/debug/legacy
+  surface +25; leaked spec/secret +25; unauth 200 where 401/403 expected +20; wildcard or
+  third-party leftover +5. `confidence` = how directly the evidence proves it.
 - **No bloat:** keep `SKILL.md` lean — target ≤ ~120 lines (hard split at ~500, see
   threshold below). Only `name` + `description` are injected at discovery time, so the
   description must carry the trigger phrases. Deep detail belongs in `reference.md` /

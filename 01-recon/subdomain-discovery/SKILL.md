@@ -19,7 +19,7 @@ Load `scope-guard` first; `D` and its wildcards must be explicitly in scope. Pas
 4. `dnsx -l subdomains-all.txt -resp-only -a -aaaa -cname` → `subdomains-resolved.txt`.
 5. Brute force/permutations only if allowed → delegate to `subdomain-bruteforce`; merge.
 6. `httpx -l subdomains-resolved.txt -status-code -title -tech-detect -follow-redirects -threads 50 -timeout 10 -o live-hosts.txt -json -o live-hosts.json`.
-7. Triage: classify hosts (admin/api/dev/staging/auth/upload), flag unusual status codes and likely takeovers, rank **Leads** in the report + JSON.
+7. Triage: classify hosts (admin/api/dev/staging/auth/upload), flag unusual status codes and likely takeovers, rank **Leads** (lead schema: DESIGN.md) in the report + JSON.
 
 ## Outputs
 

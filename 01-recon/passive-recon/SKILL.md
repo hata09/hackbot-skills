@@ -19,7 +19,7 @@ Load `scope-guard` rules first; refuse if the root domain `D` is not explicitly 
 4. From root IPs and NS, identify ASN and announced ranges via read-only sources (bgp.he.net, Team Cymru).
 5. OSINT dorks, one per line in `notes/`: `site:D`, `"@D"` (corporate emails), `filetype:pdf D`, `site:github.com "D"`, `D jira/confluence/okta`.
 6. `subfinder -d D -silent` and `amass intel -passive -d D`; merge with the CT list — no resolution, no probing.
-7. Write `passive-recon.md` + `passive-recon.json`; rank the cross-referenced findings (cert-revealed VPN/mail hosts, S3 buckets, employees posting internal tooling) in a **Leads** section.
+7. Write `passive-recon.md` + `passive-recon.json`; rank the cross-referenced findings (cert-revealed VPN/mail hosts, S3 buckets, employees posting internal tooling) in a **Leads** section (lead schema: DESIGN.md).
 
 ## Outputs
 
