@@ -17,6 +17,14 @@ then apply with the tools that fit the program's scope and rate limits.
 - Classic paid writeups (HackerOne Hacktivity / HexBrain auth class): password-reset token brute force, OTP bypass via blank/reused code, 2FA response tampering, Uber passwordless signup ATO, session-cookie leaks.
 - Tools: jwt_tool (alg confusion, claim tampering), hashcat mode 16500 (JWT HS256 secret), ffuf for small-space OTP probing at low rate.
 
+## injection (sqli, command-injection)
+
+- OWASP Top 10 A05:2025 Injection + WSTG INPV (05-Testing-for-SQL-Injection) — detection → fingerprint → channel selection (in-band/boolean/time/OOB).
+- Tools: sqlmap (only after manual confirm; `--technique=B` safer), ghauri, Burp Collaborator/interactsh for OOB, PayloadsAllTheThings wordlists, commix for command injection.
+- WAF bypass reference: inline comments, case randomization, double-encoding, newline separators, HPP.
+- SSTI: engine-detection polyglots (`${7*7}`, `{{7*7}}`, `<%=7*7%>`) + PayloadsAllTheThings SSTI.
+- Writeups: high-payout SQLi reports on Hacktivity (TalkTalk, Heartland-class impact arguments).
+
 ## Other families (filled as each family is built)
 
-- injection, xss, ssrf, file-upload, business-logic, config, disclosure — sections appended per family with their OWASP references and top writeups.
+- xss, ssrf, file-upload, business-logic, config, disclosure — sections appended per family with their OWASP references and top writeups.
