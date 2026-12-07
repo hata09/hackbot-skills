@@ -13,11 +13,12 @@ Skills here are built following the design principles from DEF CON 34 talks ("Re
 - **Split, don't bloat.** When a skill file grows too large, cut it into several focused skills.
 - **Obsessive logging.** Every skill must produce durable, machine-readable artifacts (markdown reports, curl commands, structured JSON).
 
-## Orchestration
+## Orchestration & architecture
 
-See [FLOW.md](FLOW.md) for the phase DAG an agent follows (00 → 01 → 02 → 03 → 04),
-the file contracts between phases, and the lead schema (score / auth_required /
-confidence) defined in [DESIGN.md](DESIGN.md).
+See [ARCHITECTURE.md](ARCHITECTURE.md) for how this repo plugs into the hackbot's 4-block
+architecture (Inputs → Agent Core → Capabilities → loop), and [FLOW.md](FLOW.md) for the
+phase DAG an agent follows (00 → 01 → 02 → 03 → 04), the file contracts between phases,
+and the lead schema (score / auth_required / confidence) defined in [DESIGN.md](DESIGN.md).
 
 ## Repository layout
 
