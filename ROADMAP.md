@@ -33,7 +33,7 @@ Phase doc: `02-enumeration/RESOURCES.md` — curated best-in-field resources for
 ## 03-vulnerabilities (by OWASP family)
 - ● `access-control/idor-hunt` — IDOR / BOLA hunting from endpoint inventories.
 - ● `access-control/broken-authz` — privilege boundary testing (horizontal/vertical).
-- ☐ `authentication/broken-auth` — auth flaws: session, tokens, password reset, OTP.
+- ● `authentication/broken-auth` — auth flaws: session, tokens, password reset, OTP.
 - ☐ `injection/sqli` — SQL injection (error, boolean, time-based).
 - ☐ `injection/command-injection` — OS command and template injection.
 - ☐ `xss/dom-xss` and `xss/reflected-xss` — DOM/reflected XSS (split per charter).
