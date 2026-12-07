@@ -1,0 +1,52 @@
+# scope-guard — Reference: policy structure, scope schema, matching rules
+
+Load on demand.
+
+## Where policies live
+
+- HackerOne: `https://hackerone.com/<program>/policy` (structured scope table + policy text; safe harbor section).
+- Bugcrowd: `https://bugcrowd.com/<program>/` — targets table with "In scope / Out of scope" per asset.
+- Intigriti / YesWeHack / HackerOne Europe: program page → scope section; also private programs via invitation links.
+- Operator may also hand a local file (PDF/MD/JSON export) — read it directly.
+- Machine-readable: HackerOne API `https://api.hackerone.com/v1/hackers/programs/<handle>` (needs API creds — optional).
+
+## scope.json schema
+
+```json
+{
+  "program": "target-program",
+  "policy_url": "https://hackerone.com/target-program/policy",
+  "scope_date": "2025-01-15",
+  "in_scope": [
+    { "asset": "target.com", "type": "domain", "note": "" },
+    { "asset": "*.target.com", "type": "wildcard", "note": "excludes third-party-hosted subs" }
+  ],
+  "out_of_scope": ["target.com/blog", "docs.target.com"],
+  "exclusions": ["Hosted on AWS S3 / third-party CDN"],
+  "rate_limits": { "req_per_sec": 50, "note": "no automated scanners above 10 rps" },
+  "forbidden_techniques": ["DoS", "social engineering", "physical", "malware", "scanner-only reports"],
+  "testing_rules": { "accounts": "create your own; no test-account credentials shared", "header": "send X-BugBounty: <handle>" },
+  "safe_harbor": "good-faith testing per policy section X",
+  "loaded_at": "ISO-8601"
+}
+```
+
+## Host-matching decision rules (apply in order)
+
+1. **Exact match** against an in-scope asset → in scope.
+2. **Wildcard match**: host matches `*.target.com` (any depth) → in scope, UNLESS step 3 hits.
+3. **Exclusions / out-of-scope always win**: if the host or its path matches `out_of_scope`, an exclusion note (e.g. "subdomains hosted by third parties"), or resolves to a third-party service (CDN, SaaS), → OUT of scope. When unsure whether a subdomain is third-party-hosted, treat as out until confirmed.
+4. **IP ranges / mobile apps / other asset types**: match per their own rules.
+5. **No match** → refuse the action and ask the operator. "Not listed" = out of scope by default.
+
+Wildcard semantics to record explicitly: does `*.target.com` include `a.b.target.com` (multi-level)? Is `target.com` itself included? Some programs scope only `*.target.com` and exclude the apex — read the policy line carefully and note the interpretation in `scope.md`.
+
+## Enforcement mechanics
+
+- Every other skill starts with: load `outputs/program/<slug>/scope.json`, match the target host per the rules above, refuse on no-match.
+- Log each check in `notes/session-<date>.md`: `host -> IN/OUT (rule)`.
+- Scope checks are cheap; never skip them because "we checked before" — re-verify when the target host changes.
+
+## Best-in-field reading
+
+See `../RESOURCES.md`.
