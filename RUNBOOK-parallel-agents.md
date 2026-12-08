@@ -32,6 +32,11 @@ harness. For multi-model (Mistral tokens + Claude) with parallel agents and shel
 
 Pick one harness per program copy; the repo + `setup-skills.sh` work identically in all.
 
+**Sub-agent definitions** live in [`agents/`](agents/README.md): one adaptable file per
+role (recon / enumeration / vuln-hunter per family / triage-report), each following the
+3-pillar philosophy (what / tools+skills / outputs) with a `model:` **placeholder** to
+fill per deployment — the repo stays model-agnostic.
+
 ## 1. One program = one repo copy
 
 ```bash
