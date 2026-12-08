@@ -103,6 +103,36 @@ Task envelope (JSON in `tasks/pending/`):
   "scope": "outputs/program/target-program/scope.json" }
 ```
 
+## 3b. Same-lab parallel hunt (one clone, N agents on one target)
+
+Concrete example — Juice Shop on `127.0.0.1:3000`, one shared clone, 4 hunter agents
+at the same time (in Vibe: spawn child agents; elsewhere: tmux panes on the same repo):
+
+```bash
+cd juice-shop-lab && ./setup-skills.sh
+# lab scope.json already declares 127.0.0.1:3000 in scope (README labs section)
+# recon first (one agent), producing outputs/recon/127.0.0.1:3000/live-hosts.txt etc.
+# then spawn one hunter per family, each with its agents/<role> file + task envelope:
+for fam in xss injection access-control config; do
+  cat > tasks/pending/hunt-$fam.json <<EOF
+{ "id": "hunt-$fam", "agent": "vuln-hunter-agent", "family": "$fam",
+  "inputs": ["outputs/enumeration/127.0.0.1:3000/app-map.json",
+             "outputs/enumeration/127.0.0.1:3000/api-endpoints.txt",
+             "outputs/enumeration/127.0.0.1:3000/params-all.txt"],
+  "outputs": ["outputs/vulns/127.0.0.1:3000/$fam-leads.json"],
+  "scope": "outputs/program/juice-shop/scope.json" }
+EOF
+done
+# agents claim tasks (mv pending -> doing), hunt in parallel, write their own
+# *-leads.json, move to tasks/done, append notes/ (append-only, no clobbering)
+# parent then: merge all *-leads.json by id -> triage-findings -> report-write
+```
+
+Rules for same-target parallelism: distinct output files per agent (never shared-write),
+append-only `notes/`, claim-before-work in `tasks/`, scope check on every request.
+On a **lab** you can ignore rate limits; on an **official program** split
+`global_rps` across the N running agents (section 4).
+
 ## 4. Rate-limit budget across agents
 
 If the program caps at `global_rps: 50` and you run 4 agents, each agent gets
