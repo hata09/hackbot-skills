@@ -4,6 +4,34 @@ How to set up and run several agents at once against the same program without
 stepping on each other. Everything below builds on the existing contracts:
 `scope.json`, `outputs/`, `notes/`, `tasks/`, `session-resume`, `FLOW.md`.
 
+## 0. Choosing the agent harness
+
+Our skills follow the **Agent Skills open standard** (agentskills.io, SKILL.md +
+progressive disclosure via `.agents/skills/`) — they load as-is into any compliant
+harness. For multi-model (Mistral tokens + Claude) with parallel agents and shell:
+
+- **Mistral Vibe CLI** (this repo's home): `~/.vibe/.env` holds `MISTRAL_API_KEY`;
+  `~/.vibe/config.toml` adds any provider — example for an extra API-key provider
+  (Anthropic API, OpenRouter, …):
+
+  ```toml
+  active_model = "mistral-large"
+  [[providers]] name = "anthropic" api_base = "https://api.anthropic.com/v1"
+    api_key_env_var = "ANTHROPIC_API_KEY" api_style = "anthropic" backend = "generic"
+  [[models]] name = "claude-sonnet-4-5" provider = "anthropic" alias = "claude"
+  ```
+
+  Sub-agents (parallel hunts) are native. Run it on the machine where the labs are
+  reachable (your server, or locally through the SSH reverse tunnel).
+  Note: vendor CLIs generally accept **API keys**, not subscription logins — Claude
+  Pro/Max login was pulled from most harnesses; use a Claude API key or OpenRouter.
+- **OpenCode** (opencode.ai): `opencode.json` with several `providers`/`models`, a
+  model **per agent**, reads `.agents/skills/` directly, native parallel agents.
+  Good when you want explicit per-agent model routing.
+- **OpenHands**: sandboxed, headless, CI-friendly — for unattended long runs.
+
+Pick one harness per program copy; the repo + `setup-skills.sh` work identically in all.
+
 ## 1. One program = one repo copy
 
 ```bash
