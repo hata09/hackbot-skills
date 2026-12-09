@@ -51,6 +51,31 @@ Load on demand.
 
 Wildcard semantics to record explicitly: does `*.target.com` include `a.b.target.com` (multi-level)? Is `target.com` itself included? Some programs scope only `*.target.com` and exclude the apex — read the policy line carefully and note the interpretation in `scope.md`.
 
+## Test accounts & sessions — `outputs/program/<slug>/accounts.json`
+
+When accounts already exist (self-registered earlier, or provided by the program),
+they live in ONE local file per program copy: `outputs/program/<slug>/accounts.json`.
+`outputs/` is gitignored, so credentials never enter git — the file is local-only.
+
+```json
+{
+  "accounts": [
+    { "role": "user",  "email": "hunter-a@lab.example", "password": "...", "note": "self-registered" },
+    { "role": "admin", "email": "hunter-b@lab.example", "password": "...", "note": "self-registered via admin registration bug" }
+  ],
+  "sessions": "NOT stored here — tokens/cookies are short-lived; re-login per session",
+  "login": { "endpoint": "POST /rest/user/login", "body": {"email":"...","password":"..."} },
+  "mfa": "TOTP secret stored per account only if the program allows 2FA testing"
+}
+```
+
+Rules: every skill that needs auth reads this file (never hardcode creds in prompts
+or notes); two accounts minimum for IDOR/CSRF/stored-XSS (A=injector, B=viewer);
+passwords only ever for YOUR test accounts; redact them in all evidence and reports;
+never store live session tokens in the repo — re-login at session start (store only the
+login procedure). If the program provides official test credentials, record them the
+same way with `"note": "provided by program"`.
+
 ## Program-mandated options (custom UA, headers, rate limits)
 
 Some programs require specific traffic attributes — these live in `scope.json` and every tool run must apply them:
