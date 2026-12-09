@@ -1,0 +1,33 @@
+# assets/vibe-config.program.toml — project-local Vibe config for REAL bug bounty
+# program repo copies. Installed by: ./setup-skills.sh program <slug>
+#
+# Same UX as the lab config (no prompts on hunting tools), but safeguards are
+# policy-driven, not lab-driven:
+#   - pre_tool hook (assets/scope-guard-hook.sh, wired via .vibe/hooks.toml) checks
+#     every shell command against outputs/program/<slug>/scope.json:
+#       * target host NOT in scope  -> DENIED (decision: deny)
+#       * forbidden technique match -> allowed but QUEUED to
+#         outputs/review-queue/actions.jsonl for post-run review by guardian-agent
+#   - hard denylist below still applies (destructive actions always prompt/refused).
+
+default_approval_policy = "smart-approve"
+
+[tools.bash]
+allowlist_extra = [
+  "curl *", "wget *", "ffuf *", "feroxbuster *", "gobuster *", "dirsearch *",
+  "katana *", "httpx *", "nuclei *", "naabu *", "subfinder *", "amass *", "dnsx *",
+  "shuffledns *", "gau *", "waybackurls *", "urlfinder *", "waymore *", "subjs *",
+  "arjun *", "x8 *", "paramspider *", "ghauri *", "graphql-cop *", "asnmap *",
+  "interactsh-client *", "gitleaks *", "trufflehog *", "jwt_tool *",
+  "gowitness *", "whatweb *", "nmap *",
+  "jq *", "grep *", "rg *", "ls *", "cat *", "head *", "tail *", "wc *", "find *",
+  "anew *", "qsreplace *", "gf *", "alterx *", "python3 *"
+]
+# Program mode is stricter than lab mode: no sudo, no docker, no masscan by default
+# (port scanning / DoS-adjacent tools require explicit policy permission), no
+# destructive commands.
+denylist = [
+  "rm -rf *", "rm -fr *", "git push --force *", "git push -f *", "git reset --hard *",
+  "git clean -fd *", "sudo *", "mkfs*", "dd *", "shutdown *", "reboot *",
+  "docker *", "masscan *", "nuclei -t *dos*", "> /dev/sd*", "chmod -R 777 *"
+]

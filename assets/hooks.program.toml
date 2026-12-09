@@ -1,0 +1,10 @@
+# assets/hooks.program.toml — installed as .vibe/hooks.toml in program mode.
+# Wires the scope guard: every shell command is checked against
+# outputs/program/<slug>/scope.json before execution.
+
+[[hooks]]
+name = "scope-guard"
+type = "pre_tool"
+match = "re:bash|process_start"
+strict = true
+command = "bash .vibe/scope-guard-hook.sh"
