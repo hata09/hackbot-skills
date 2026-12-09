@@ -169,15 +169,20 @@ cat > outputs/program/juice-shop/scope.json <<'EOF'
 EOF
 
 # core tools for a first pass — prerequisites WITHOUT root:
-# Go >= 1.22 via official tarball (apt's golang-go is 1.21 = too old)
-cd /tmp && curl -LO https://go.dev/dl/go1.23.4.linux-amd64.tar.gz \
-  && tar -C "$HOME" -xzf go1.23.4.linux-amd64.tar.gz \
-  && echo 'export PATH=$HOME/go/bin:$PATH' >> ~/.bashrc && source ~/.bashrc
-# pip without root (if ensurepip is missing, bootstrap pip via get-pip.py)
-python3 -m ensurepip --user 2>/dev/null || {
-  curl -sS https://bootstrap.pypa.io/get-pip.py -o /tmp/get-pip.py \
-    && python3 /tmp/get-pip.py --user
-}
+# Go via official tarball, but GOROOT must NOT be ~/go (default GOPATH — extracting
+# there corrupts builds with "unsafeTraceExpWriter redeclared" errors).
+# If you already extracted into ~/go: mv ~/go ~/go-broken first.
+cd /tmp && curl -LO https://go.dev/dl/go1.27.5.linux-amd64.tar.gz \
+  && mkdir -p ~/opt && tar -C ~/opt -xzf go1.27.5.linux-amd64.tar.gz
+cat >> ~/.bashrc <<'EOF'
+export GOROOT=$HOME/opt/go
+export GOPATH=$HOME/gopath
+export PATH=$GOROOT/bin:$GOPATH/bin:$HOME/bin:$PATH
+EOF
+source ~/.bashrc && go env GOROOT GOPATH   # the two must differ
+# pip without venv/ensurepip (Debian minimal): bootstrap pip per-user
+curl -sS https://bootstrap.pypa.io/get-pip.py -o /tmp/get-pip.py \
+  && python3 /tmp/get-pip.py --user
 python3 -m pip install --user arjun paramspider   # optional, param-mining
 # then the tools:
 go install -v github.com/projectdiscovery/httpx/cmd/httpx@latest
