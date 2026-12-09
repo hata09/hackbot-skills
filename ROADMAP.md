@@ -69,9 +69,9 @@ Phase doc: `04-reporting/RESOURCES.md`. Output contract: `outputs/report/<progra
 - ● `config/request-smuggling` — CL.TE/TE.CL/TE.TE/H2.CL/0.CL, time-delay detection, queue poisoning + cache handoff
 - ● `xss/prototype-pollution` — __proto__/constructor vectors, canary check, gadget hunt in app JS
 - ● `xss/websocket-xss` — CSWSH (Origin check), WS message injection → DOM sinks
-- ☐ `injection/deserialization` — gadget chains, read-only proof
-- ☐ GraphQL attack skill (introspection abuse, batching, resolver injection)
-- ☐ host-header attacks (password-reset poisoning, cache)
+- ● `injection/deserialization` — PHP unserialize/phar, Python pickle, Java ysoserial; magic-byte fingerprint; OOB-only proof by default
+- ● `api/graphql-attacks` — introspection/suggestions, batch+alias rate-limit bypass, depth DoS, per-field authz, resolver injection
+- ● `config/host-header` — Host/X-Forwarded-Host injection: reset poisoning, cache key, redirects, vhost routing
 
 ## Notes
 - Splitting is expected: any family growing beyond one bug class must be cut down.
