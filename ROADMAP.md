@@ -66,9 +66,9 @@ Phase doc: `04-reporting/RESOURCES.md`. Output contract: `outputs/report/<progra
 - ● `injection/nosqli` — Mongo operators ($ne/$gt/$regex/$where), JSON bodies + param style, auth bypass, blind extraction
 - ● `injection/xxe` — external/parameter entities, in-band file read, blind OOB via external DTD, SSRF variant, SVG/SAML/SOAP sinks
 - ● `authentication/oauth` — redirect_uri validation, state, code reuse, PKCE, implicit flow, account linking
-- ☐ `config/request-smuggling` — CL.TE/TE.CL desync
-- ☐ `xss/prototype-pollution` — client-side gadgets → DOM XSS
-- ☐ `xss/websocket-xss` — WS messages → DOM sinks, CSWSH
+- ● `config/request-smuggling` — CL.TE/TE.CL/TE.TE/H2.CL/0.CL, time-delay detection, queue poisoning + cache handoff
+- ● `xss/prototype-pollution` — __proto__/constructor vectors, canary check, gadget hunt in app JS
+- ● `xss/websocket-xss` — CSWSH (Origin check), WS message injection → DOM sinks
 - ☐ `injection/deserialization` — gadget chains, read-only proof
 - ☐ GraphQL attack skill (introspection abuse, batching, resolver injection)
 - ☐ host-header attacks (password-reset poisoning, cache)
