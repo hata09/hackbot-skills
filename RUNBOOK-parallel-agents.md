@@ -222,6 +222,32 @@ Expected artifacts: `outputs/recon/127.0.0.1:3000/tech-fingerprint.json`,
 `outputs/vulns/127.0.0.1:3000/<family>-leads.json`,
 `outputs/report/juice-shop/<id>/{report.md,flow.md,evidence/}`.
 
+## 6b. Resetting a lab instance (start a test from scratch)
+
+```bash
+# Docker (Juice Shop official image, WebGoat, DVWA, bWAPP):
+docker rm -f juice-shop            # kill + remove container (state gone)
+docker run -d -p 3000:3000 bkimminich/juice-shop   # fresh instance
+# or with a named volume, wipe it too: docker volume rm <vol>
+
+# Source / npm install (Juice Shop from source):
+pkill -f "node.*juice-shop" || true
+rm -rf data/                       # Juice Shop's local state dir (sqlite etc.)
+npm start                          # fresh instance, 118 challenges unsolved
+
+# Repo side (hackbot-skills copy for this lab): keep scope.json, wipe the rest
+cd juice-shop-lab
+mkdir -p archive/$(date +%F-%H%M)
+mv outputs notes archive/$(date +%F-%H%M)/ 2>/dev/null
+mkdir -p outputs/program/juice-shop outputs/recon outputs/enumeration outputs/vulns outputs/report notes
+cp archive/$(date +%F-%H%M)/outputs/program/juice-shop/scope.json outputs/program/juice-shop/ 2>/dev/null
+# re-seed live-hosts
+echo "http://127.0.0.1:3000" > outputs/recon/127.0.0.1:3000/live-hosts.txt 2>/dev/null || { mkdir -p outputs/recon/127.0.0.1:3000; echo "http://127.0.0.1:3000" > outputs/recon/127.0.0.1:3000/live-hosts.txt; }
+```
+
+Rule: archive (never delete) previous `outputs/` + `notes/` — they are the memory that
+`session-resume` reads; a "fresh test" means a fresh tree, not lost history.
+
 ## 7. CLI permissions: allow-all on labs, safeguards everywhere
 
 On a **lab**, silence the constant approval prompts in Vibe (`~/.vibe/config.toml`):
