@@ -36,8 +36,10 @@ Phase doc: `02-enumeration/RESOURCES.md` — curated best-in-field resources for
 ## 03-vulnerabilities (by OWASP family)
 - ● `access-control/idor-hunt` — IDOR / BOLA hunting from endpoint inventories.
 - ● `access-control/broken-authz` — privilege boundary testing (horizontal/vertical).
+- ● `access-control/403-bypass` — 401/403 bypass: path variants (case/encoding/dot-segments), method tampering, proxy-trust headers (X-Forwarded-For, X-Original-URL…).
 - ● `authentication/broken-auth` — auth flaws: session, tokens, password reset, OTP.
 - ● `authentication/jwt-attacks` — sub-skill of `broken-auth`: alg=none, RS256→HS256, weak secret, kid injection, claim tampering.
+- ● `authentication/captcha-bypass` — captcha logic flaws: client-side-only validation, reusable/unbound/predictable tokens, missing check on the API endpoint.
 - ● `injection/sqli` — SQL injection (error, boolean, time-based).
 - ● `injection/command-injection` — OS command and template injection.
 - ● `xss/dom-xss` and `xss/reflected-xss` — DOM/reflected XSS (split per charter).
