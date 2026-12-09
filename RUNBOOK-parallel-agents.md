@@ -180,7 +180,9 @@ export GOPATH=$HOME/gopath
 export PATH=$GOROOT/bin:$GOPATH/bin:$HOME/bin:$PATH
 EOF
 source ~/.bashrc && go env GOROOT GOPATH   # the two must differ
-# pip without venv/ensurepip (Debian minimal): bootstrap pip per-user
+# pip without venv/ensurepip (Debian minimal): bootstrap pip per-user.
+# On PEP 668 "externally-managed" systems, allow it (fine on a disposable lab server):
+export PIP_BREAK_SYSTEM_PACKAGES=1
 curl -sS https://bootstrap.pypa.io/get-pip.py -o /tmp/get-pip.py \
   && python3 /tmp/get-pip.py --user
 python3 -m pip install --user arjun paramspider   # optional, param-mining
