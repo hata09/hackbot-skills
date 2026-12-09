@@ -23,6 +23,21 @@ Load on demand.
 
 `confirmed` (→ report-write), `dropped` with `drop_reason` in {not-reproduced, flaky, out-of-scope, not-rewarded, duplicate}, `needs-evidence`.
 
+## Severity calibration (mandatory, makes runs comparable)
+
+Model/run judgment drifts at the medium/high boundary and on chain-end severity. To
+objectify it:
+
+1. After scoring, pick a **fixed sample of 10 confirmed findings** (mix of CWE
+   families, include every chain) and re-score them with the official FIRST CVSS v4.0
+   calculator (first.org/cvss/calculator/4.0), recording the vector string.
+2. Compare agent severity vs calculator band (none 0 / low 0.1-3.9 / medium 4.0-6.9 /
+   high 7.0-8.9 / critical 9.0-10.0). Any finding off by more than one band gets a
+   `calibration_note` (why the agent diverged: chain end-impact, mass reachability,
+   auth context) and the severity is adjusted unless the note justifies it.
+3. Write the sample + vectors to `outputs/report/<slug>/calibration.json` so the
+   next run (or another model) can be compared apples-to-apples.
+
 ## Best-in-field reading
 
 See `../RESOURCES.md`.
