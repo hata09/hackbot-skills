@@ -31,6 +31,14 @@ Load on demand. OWASP A10:2021 SSRF (2025: folded under A01/A05 exposure), CWE-9
 
 Blind SSRF (no reflection) = medium/low; internal service enumeration = high; cloud metadata credentials = critical. Always redact tokens in evidence.
 
+## Cloud metadata — modern notes (2024+)
+
+- **AWS IMDSv2**: token flow = `PUT /latest/api/token` with header `X-aws-ec2-metadata-token-ttl-seconds: 21600`, then GET with `X-aws-ec2-metadata-token: <t>`. SSRF must support PUT + custom headers (curl `-X PUT -H ...`). IMDSv2 bypass classes seen in the wild: redirects that downgrade to IMDSv1, proxies that strip the token requirement, header-injection SSRF. Always test IMDSv1 path too.
+- **GCP**: `http://metadata.google.internal/computeMetadata/v1/` requires header `Metadata-Flavor: Google`.
+- **Azure**: `http://169.254.169.254/metadata/instance?api-version=2021-02-01` requires header `Metadata: true`.
+- **DNS rebinding** (rbndr.us / 1u.ms) defeats IP-allowlist filters that resolve the hostname twice.
+- After creds: pivot to internal services (Redis via gopher://, admin panels) — that pivot is a `chain-hunt` input.
+
 ## Best-in-field reading
 
 See `../RESOURCES.md` (this family).

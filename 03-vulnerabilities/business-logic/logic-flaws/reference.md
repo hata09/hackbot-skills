@@ -31,6 +31,14 @@ Load on demand. OWASP A04 Insecure Design + WSTG 10-Business-Logic-Testing, CWE-
 | Burp Repeater + Sequencer | step replay, token reuse |
 | Arjun/x8 | hidden fields worth tampering (see 02-enumeration) |
 
+## High-yield tamper targets (per workflow)
+
+- **Money flows**: negative/fractional/zero amounts, client-side `price`/`amount` in body, currency confusion, rounding; wallet/balance endpoints (PUT with attacker value).
+- **Workflow order**: skip steps (pay→ship→confirm), replay steps, parallel requests; state fields in client (`status=paid`).
+- **One-time assets**: coupon/referral/vote/redeem codes — reuse, race (see race-conditions), cross-account.
+- **Type confusion**: string vs int IDs, arrays where scalar expected (`{"id":[1,2]}`, `{"role":["admin"]}`), HPP (`?id=1&id=2`).
+- Every tamper: record expected-vs-got and whether the change persisted server-side.
+
 ## Best-in-field reading
 
 See `../RESOURCES.md` (this family).

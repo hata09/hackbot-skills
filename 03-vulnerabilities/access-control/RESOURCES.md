@@ -5,3 +5,4 @@
 - Burp extensions: **Autorize** (multi-account access-control automation), **GAP** (proxy-history analysis), Turbo Intruder (throttled ID fuzzing).
 - Writeups: HackerOne Hacktivity IDOR/BOLA reports — read the impact sections to calibrate severity.
 - 403/401 bypass (skill `403-bypass`): path variant lists (case, encoding, `//`, `/./`, trailing slash/dot, null byte), method tampering, proxy-trust header table (X-Forwarded-For, X-Real-IP, X-Original-URL, True-Client-IP, Forwarded).
+- Modern payload-level references (2024+): thehacker.recipes (web section) and HackTricks (book.hacktricks.xyz) for concrete per-tech payloads/bypasses; riramar's Web-Attack-Cheat-Sheet for quick vectors. Use them from reference.md, not as a reading list.

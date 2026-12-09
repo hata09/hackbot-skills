@@ -29,6 +29,13 @@ Load on demand. Maps to OWASP Top 10 A07 (Identification & Authentication Failur
 - Respect anti-brute-force policy; when a flow lacks rate limiting, prove it with a *small* sample (e.g. 20 requests), not a flood.
 - Record every probe's expected-vs-got in `notes/`.
 
+## Modern bypass classes (2024+)
+
+- **Password-reset poisoning**: reset link built from attacker-controlled `Host` header → token lands on attacker domain (pairs with `config/host-header`).
+- **MFA/2FA**: response tampering (`mfaVerified=true`), step skipping in the MFA flow, backup-code reuse/lack of invalidation, TOTP secret disclosure (time-window + replay).
+- **Session fixation**: session ID accepted pre-auth and unchanged post-login; cookie flags (Secure/HttpOnly/SameSite) missing.
+- **OTP brute force**: only at very low rate within program limits, with lockout detection — log attempts in `notes/`.
+
 ## Best-in-field reading
 
 See `../RESOURCES.md` (this family).

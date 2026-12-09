@@ -27,6 +27,13 @@ Load on demand. CWE-79, WSTG CLNT-01.. (DOM testing), PortSwigger DOM XSS labs.
 | headless chromium + screenshot | execution proof |
 | collaborator/XSS Hunter | OOB proof when execution is blind |
 
+## Modern DOM-XSS classes (2024+)
+
+- **mXSS (mutation XSS)**: payload inert on parse, executable after innerHTML re-serialization round-trip — bypasses sanitizers that only check the initial parse (older DOMPurify classes). Test by round-tripping through the sink twice.
+- **Sanitizer bypasses**: DOMPurify/mXSS bypass lists (portswigger research + cure53 advisories) — always test against the *deployed* version (check bundle for version string).
+- **Framework sinks**: AngularJS sandbox escapes (`{{constructor.constructor('...')()}}`), React `dangerouslySetInnerHTML`, Vue `v-html`; client-side template injection in JS frameworks.
+- **CSP bypass**: JSONP/script gadgets on whitelisted domains (Google CSP Evaluator), `unsafe-inline` + dangling markup, base-uri injection.
+
 ## Best-in-field reading
 
 See `../RESOURCES.md` (this family).
