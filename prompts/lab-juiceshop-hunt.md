@@ -1,39 +1,39 @@
-# Lab hunt prompt — OWASP Juice Shop (single host)
+# Lab hunt prompt — OWASP Juice Shop (single host, all skills)
 
-Paste this into the agent (Vibe) session at the root of the `juice-shop` repo copy.
+Paste into the agent (Vibe) session at the root of the `juice-shop` repo copy.
 
 ---
 
-Run a full end-to-end hunt on the local lab **OWASP Juice Shop at http://127.0.0.1:3000**,
-using the skills in this repo. The lab scope is already declared in
+Run a full end-to-end hunt on the local lab **OWASP Juice Shop at http://127.0.0.1:3000**
+using ALL skills in this repo. Lab scope is declared in
 `outputs/program/juice-shop/scope.json` (in_scope: 127.0.0.1:3000, localhost:3000;
-custom User-Agent set; generous local rate limits). Rules: every action passes the
-scope check against that scope.json; append-only `notes/session-<date>.md`; never
-re-run a step already logged; secrets redacted; benign PoC payloads only.
+custom User-Agent; generous local rate limits). Rules: every action passes the scope
+check against scope.json; append-only `notes/session-<date>.md`; never re-run a logged
+step; secrets redacted; benign PoC payloads only; own test accounts only.
 
-Do this IN ORDER:
+Do IN ORDER:
 
-1. **session-resume** — load scope.json + checklist, scan `outputs/` and `notes/`,
-   write `outputs/report/juice-shop/session-brief-<date>.md`. Confirm live-hosts seed:
-   `outputs/recon/127.0.0.1:3000/live-hosts.txt` contains `http://127.0.0.1:3000`.
-2. **tech-fingerprint** on the live host → `outputs/recon/127.0.0.1:3000/tech-fingerprint.json` + `.md`.
-3. **app-mapping** → `outputs/enumeration/127.0.0.1:3000/{app-map.json, app-map.md, role-matrix.json, flows.md, services.md, features.txt}`.
-   Crawl with katana (depth 3, forms, low rate). Map login/register/reset/basket/checkout/profile/admin flows as ASCII graphs.
-4. **content-discovery** → `discovered-paths.txt`, `sensitive-hits.txt` (robots, sitemap, .git, backups) with ffuf/feroxbuster + SecLists at lab-safe rate.
-5. **param-mining** → `params-all.txt`, `params-per-endpoint.txt`, `fuzz-targets.txt` (merge archived + JS params; arjun if installed).
-6. **api-enumeration** → `api-endpoints.txt`, `api-specs.txt` (swagger/openapi hunt), `api-unauth.txt` (200 where 401/403 expected). Juice Shop's `/api/*` and `/rest/*` are the rich surface.
-7. **Spawn 4 parallel hunter sub-agents**, one per family, each using `agents/vuln-hunter-agent.md`
-   with its task envelope in `tasks/pending/` → move to `doing/` while running → `done/`:
-   - `xss` (reflected-xss + dom-xss)
-   - `injection` (sqli + command-injection)
-   - `access-control` (idor-hunt + broken-authz)
-   - `config` (misconfig-hunt + cache-attacks if a cache is present)
-   Each writes ONLY its own `outputs/vulns/127.0.0.1:3000/<family>-leads.json`
-   (lead schema from DESIGN.md: id, score, auth_required, confidence, evidence, next_skill).
-8. **triage-findings** — merge all `*-leads.json` by id, re-run each PoC yourself,
-   drop FP/duplicates/out-of-scope, CVSS v4.0 + CWE + severity → `outputs/report/juice-shop/triaged-findings.json`.
-9. **report-write + evidence-capture** for each confirmed finding →
+1. **session-resume** → session brief; verify `outputs/recon/127.0.0.1:3000/live-hosts.txt`.
+2. **tech-fingerprint** on the live host → `outputs/recon/127.0.0.1:3000/tech-fingerprint.json`.
+3. **app-mapping** → `outputs/enumeration/127.0.0.1:3000/{app-map.json, role-matrix.json, flows.md, services.md, features.txt}`.
+4. **content-discovery → param-mining → api-enumeration** (+ api-spec-hunt) — Juice Shop's
+   `/api/*` and `/rest/*` are the rich surface; look for swagger/openapi.
+5. **Spawn parallel hunter sub-agents** (`agents/vuln-hunter-agent.md`, one task envelope
+   in `tasks/pending/` per family → `doing/` → `done/`), each writing ONLY its own
+   `outputs/vulns/127.0.0.1:3000/<family>-leads.json` (lead schema, DESIGN.md):
+   - `xss`: reflected-xss + dom-xss + stored-xss + prototype-pollution + websocket-xss
+   - `injection`: sqli + nosqli + command-injection + path-traversal + xxe + deserialization
+   - `access-control`: idor-hunt + broken-authz + 403-bypass + csrf
+   - `authentication`: broken-auth + jwt-attacks + captcha-bypass + oauth
+   - `ssrf`: ssrf-hunt · `file-upload`: upload-bypass
+   - `business-logic`: logic-flaws + race-conditions
+   - `config`: misconfig-hunt + cache-attacks + request-smuggling + host-header
+   - `api`: graphql-attacks (if a GraphQL endpoint exists) · `disclosure`: info-leak
+6. **triage-findings** — merge all `*-leads.json` by id, re-run each PoC yourself, drop
+   FP/duplicates/out-of-scope, CVSS v4.0 + CWE + severity → `outputs/report/juice-shop/triaged-findings.json`.
+7. **report-write + evidence-capture** per confirmed finding →
    `outputs/report/juice-shop/<id>/{report.md, flow.md, evidence/NN-request.md, NN-response.md, NN-*.png}`.
 
-Finish with a summary: counts per phase, confirmed findings with severity, and where
-the reports live. Log every phase in `notes/session-<date>.md`.
+Compare against Juice Shop's own challenge list (GET /api/Challenges/) at the end and
+report: phases counts, confirmed findings by severity, challenges solved, report paths.
+Log every phase in `notes/session-<date>.md`.
