@@ -22,6 +22,12 @@ Coupon/gift redeem, money transfer, vote/like, checkout/payment, inventory reser
 3. Repeat 3-5 times, note success rate.
 4. Multiple successes + state changed multiple times = confirmed.
 
+## Modern notes (2024+)
+
+- **Last-byte sync** (Kettle): send all but the last byte, hold, then release simultaneously across connections — higher reliability than single-packet on slow targets.
+- **TOCTOU targets**: one-time codes, balance/transfer, inventory decrement, vote/referral, checkout — anything with check-then-act server-side.
+- **Detection**: run the same request N=20-50 times in parallel, then compare server state (balance, count, code validity); a diff = race. Log concurrency used (respect rate limits).
+
 ## Best-in-field reading
 
 See `../RESOURCES.md` (this family).

@@ -38,6 +38,13 @@ Load on demand. OWASP WSTG 10-Business-Logic/09 (Upload of Malicious Files) + 08
 - Benign proof only (`<?php echo "poc";`, SVG alert(1)); no real webshells.
 - Check `checklist.json` not-rewarded classes (some programs exclude RCE-via-upload or DoS).
 
+## Modern notes (2024+)
+
+- **Polyglots**: file valid as image AND as code (GIF89a/PNG header + PHP/JS payload; SVG with embedded script; PDF polyglots) — defeats magic-byte + extension checks simultaneously.
+- **Archive attacks**: zip slip / symlink archives (evil tar/zip) against extract features; double-extension + trailing dot/space (`shell.php.` , `shell.php%20`, `shell.php.jpg` with null byte `%00` on old stacks).
+- **Content-Type confusion**: upload with `Content-Type: image/png` but PHP body when the server trusts the header over content.
+- RCE via upload is usually policy-gated (destructive) — prove with a benign marker file (e.g. write `poc.txt` readable at a known path) unless the policy allows more.
+
 ## Best-in-field reading
 
 See `../RESOURCES.md` (this family).

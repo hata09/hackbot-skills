@@ -19,6 +19,13 @@ Load on demand. RFC 6749/9700 (BCP, Jan 2025: exact redirect_uri matching), RFC 
 
 Burp (intercept flow), curl for token endpoint, `/.well-known/openid-configuration` + `/.well-known/oauth-authorization-server`, jwt_tool for id_token analysis (nonce, aud, iss).
 
+## Modern notes (2024+)
+
+- **redirect_uri validation flaws**: exact-match bypasses (path appended `redirect_uri=https://ok.com/cb/../../evil`), open redirect on the registered URI itself, `state` missing/reused, PKCE absent on code flow.
+- **Account linking**: OAuth "connect" flows that let an attacker link their provider account to a victim's local account → ATO.
+- **Token leakage**: code in fragment + Referer leak to third-party scripts; access_token in URL.
+- Chain angle: open redirect + OAuth redirect_uri = code theft (feed to `chain-hunt`).
+
 ## Best-in-field reading
 
 See `../RESOURCES.md` (authentication).

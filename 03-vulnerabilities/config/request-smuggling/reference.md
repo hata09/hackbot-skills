@@ -25,6 +25,12 @@ Burp Turbo Intruder + HTTP Request Smuggler (Pro), `smuggler.py` (defparam), pyt
 
 Response queue poisoning (victim gets attacker's response), prefix smuggling → cache poisoning (handoff `cache-attacks`), ACL bypass (`GET /admin` smuggled), Host-header password-reset poisoning.
 
+## Modern variants (2024+)
+
+- **HTTP/2 desync**: H2→H1 proxy downgrade (James Kettle's h2.CL / h2.TE), smuggling via `:path`/pseudo-headers; test front-end H2 support first (`httpx -http2` / curl `--http2-prior-knowledge`).
+- **Detection**: timing-based (response delay on queued second request), differential (smuggled prefix appears in next response), OOB via Collaborator on smuggled Host.
+- Always confirm with a benign marker (e.g. `X: x` reflected in your own next response), never with destructive payloads; policy-gated — some programs forbid smuggling tests.
+
 ## Best-in-field reading
 
 See `../RESOURCES.md` (config).
