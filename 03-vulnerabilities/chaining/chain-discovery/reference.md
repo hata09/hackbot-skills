@@ -35,6 +35,15 @@ Search with the primitive + stack + "chain"/"escalate"/"bypass":
 
 Log every query + URL in `notes/`. Anti-FOMO: 3 solid sources per primitive is enough; stop when chains repeat.
 
+## Known real-world chain patterns (from H1 Hacktivity + top writeups)
+
+- **Reset poisoning**: Host-controlled reset link → token theft → ATO (multiple paid reports; check `config/host-header` first).
+- **Takeover chains**: dangling CNAME/S3 bucket → serve JS → cookie theft on a trusted subdomain.
+- **Cache-to-XSS**: unkeyed header/param → poisoned JS served to all visitors.
+- **Metadata-to-RCE**: SSRF → IMDSv2 token → role creds → internal services.
+- **OAuth code theft**: open redirect or lax redirect_uri → auth code → token exchange (no PKCE).
+- **Secret-in-repo chains**: exposed `.git`/source map → hardcoded creds/API keys → internal or admin access.
+
 ## Feasibility check per link
 
 For each candidate chain link: (1) endpoint exists on target (app-map), (2) version/stack matches the writeup, (3) in scope, (4) technique allowed by policy, (5) auth context reachable with own accounts. One failing link → whole chain `rejected` with reason.

@@ -44,9 +44,17 @@ Affected users: ... Worst case: ...
 
 ## CVSS
 
-- Default: **CVSS v4.0** via the FIRST calculator (first.org/cvss/calculator/4.0) — current standard; record vector string.
+- Default: **CVSS v4.0** via the FIRST calculator (first.org/cvss/calculator/4.0) — current standard; record the vector string in the report.
+- v4.0 changes vs v3.1: **Scope metric retired**; new/renamed base metrics — Attack Vector (AV), Attack Complexity (AC), Privileges Required (PR), User Interaction (UI), plus Vulnerable/Subsequent system CIA (VC/VI/VA, SC/SI/SA). Practically: state AV/PR/UI explicitly in the impact section so triagers can reproduce the score.
 - Use v3.1 only if the program explicitly requires it. Never mix scores in one report.
-- Map severity to the program's bounty table before submitting.
+- Map severity to the program's bounty table (`checklist.json`) before submitting; add a one-line severity rationale tied to the policy.
+
+## Report quality checklist (HackerOne guidance)
+
+- Reproducible from the steps alone (self-test before submitting).
+- PoC uses only authorized assets, non-destructive; screenshots/video only when they clarify.
+- Impact states C/I/A + privilege/financial/user-account consequences, and "affected users / worst case".
+- Severity rationale tied to program policy or CVSS.
 
 ## Best-in-field reading
 

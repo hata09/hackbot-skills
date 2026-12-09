@@ -30,6 +30,21 @@ Load on demand.
 - Every link in scope; forbidden techniques kill the chain.
 - Severity = end-of-chain impact, not the first bug's.
 
+## Documented chain catalog (paid H1 / writeup patterns)
+
+Search these patterns in Hacktivity + writeups when hunting chains:
+
+| Chain | Links | End impact |
+|---|---|---|
+| Subdomain takeover → XSS → ATO | dangling CNAME → attacker-hosted JS → session theft on main domain | Critical (cookie theft on trusted origin) |
+| Password-reset poisoning | Host header in reset link → token to attacker domain → login as victim | Critical ATO |
+| Cache poisoning → stored XSS | unkeyed param in cache key → poisoned response served to all users | High/Critical mass XSS |
+| SSRF → IMDS creds → internal pivot | metadata creds → S3/Redis/admin panels | Critical |
+| Open redirect → OAuth code theft | redirect_uri accepts attacker path → auth code leak | High ATO |
+| Exposed .git/source → creds → admin | git-dumper → keys in history → internal login | High/Critical |
+| CSRF + XSS → admin actions | XSS in admin context auto-CSRFs privileged actions | Critical |
+| IDOR low-priv → admin object | enumerate user objects → find admin objects → authz bypass | High |
+
 ## Best-in-field reading
 
 See `../RESOURCES.md`.
