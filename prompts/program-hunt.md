@@ -33,8 +33,13 @@ Run the pipeline per FLOW.md:
    business-logic (+race-conditions), config (misconfig/cache-attacks/request-smuggling/
    host-header), api (graphql-attacks), disclosure (info-leak).
 5. **triage-findings** on merged leads (re-run PoCs, dedupe by root cause, scope+policy
-   check, CVSS v4.0 + CWE + severity vs bounty table).
-6. **report-write + evidence-capture** per confirmed finding →
+   check, CVSS v4.0 + CWE + severity vs bounty table), then the **fp-review** pass
+   (`prompts/fp-review.md`): reproducibility, root-cause dedupe, environmental artifacts,
+   evidence quality, forbidden techniques.
+6. **chain-hunt** on confirmed findings — foothold→pivot reasoning, attack-path graphs
+   (`outputs/vulns/<D>/chains.md` + `chain-leads.json`), last-link-only PoC, severity =
+   end-of-chain impact.
+7. **report-write + evidence-capture** per confirmed finding (incl. chains) →
    `outputs/report/<slug>/<id>/{report.md, flow.md, evidence/}` — submission-ready.
 
 Deliver at the end: summary of scope in force, phases completed, confirmed findings by

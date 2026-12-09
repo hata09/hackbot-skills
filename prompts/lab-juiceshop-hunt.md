@@ -31,7 +31,12 @@ Do IN ORDER:
    - `api`: graphql-attacks (if a GraphQL endpoint exists) · `disclosure`: info-leak
 6. **triage-findings** — merge all `*-leads.json` by id, re-run each PoC yourself, drop
    FP/duplicates/out-of-scope, CVSS v4.0 + CWE + severity → `outputs/report/juice-shop/triaged-findings.json`.
-7. **report-write + evidence-capture** per confirmed finding →
+   Then run the **fp-review** pass (`prompts/fp-review.md`): reproducibility, root-cause
+   dedupe, environmental artifacts, evidence quality, forbidden techniques.
+7. **chain-hunt** on the confirmed findings — for each one ask "what does this unlock?",
+   build ASCII attack-path graphs (`outputs/vulns/127.0.0.1:3000/chains.md` +
+   `chain-leads.json`), prove only the last link, severity = end-of-chain impact.
+8. **report-write + evidence-capture** per confirmed finding (incl. chains) →
    `outputs/report/juice-shop/<id>/{report.md, flow.md, evidence/NN-request.md, NN-response.md, NN-*.png}`.
 
 Compare against Juice Shop's own challenge list (GET /api/Challenges/) at the end and
