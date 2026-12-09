@@ -11,8 +11,17 @@
 default_approval_policy = "smart-approve"
 
 [tools.bash]
+# Lab mode: no prompts on shell at all. The denylist below + sensitive_file_patterns
+# (.env family) + outside_workdir="ask" remain as safeguards, and in program mode
+# the scope-guard hook denies out-of-scope targets.
+permission = "always"
 # Hunting tool classes auto-approved. Anything outside these still asks.
 allowlist_extra = [
+  # shell constructs used in multi-line hunting scripts (allowlist matches the
+  # command start, so cover the common script openers too):
+  "UA=*", "B=*", "TOKEN=*", "export *", "for *", "while *", "if *", "case *",
+  "echo *", "printf *", "tr *", "sed *", "awk *", "cut *", "sort *", "uniq *",
+  "date *", "sleep *", "head *", "tail *", "xargs *", "tee *", "jq *",
   "curl *", "wget *", "ffuf *", "feroxbuster *", "gobuster *", "dirsearch *",
   "katana *", "httpx *", "nuclei *", "naabu *", "subfinder *", "amass *", "dnsx *",
   "shuffledns *", "gau *", "waybackurls *", "urlfinder *", "waymore *", "subjs *",

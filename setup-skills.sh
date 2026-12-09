@@ -49,7 +49,16 @@ case "$MODE" in
         echo "backed up existing .vibe/config.toml -> .vibe/config.toml.bak"
       fi
       cp "$CFG" .vibe/config.toml
-      echo "installed LAB config: .vibe/config.toml (smart-approve + allowlist + denylist)"
+      echo "installed LAB config: .vibe/config.toml (bash permission=always + allowlist + denylist)"
+    fi
+    # lab copies also declare a scope.json -> wire the scope-guard hook too, so
+    # even with permission=always, out-of-scope targets are denied live.
+    if [ -f assets/scope-guard-hook.sh ]; then
+      cp assets/scope-guard-hook.sh .vibe/scope-guard-hook.sh
+      chmod +x .vibe/scope-guard-hook.sh
+      cp assets/hooks.program.toml .vibe/hooks.toml
+      mkdir -p outputs/review-queue
+      echo "scope-guard hook wired in lab mode as well (.vibe/hooks.toml)"
     fi
     ;;
   program)
