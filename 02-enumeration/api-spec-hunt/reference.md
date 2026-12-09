@@ -41,6 +41,7 @@ swagger/v1/swagger.json
 
 - **A valid spec = full API map**: extract `paths` + `parameters` + `securitySchemes` from openapi.json/swagger.json; merge paths into parent's `api-endpoints.txt`.
 - **GraphQL introspection ON** is itself a lead (info disclosure); save the introspection result (redacted) and list query/mutation names.
+- **GraphQL attack notes**: unauth introspection → full schema map; **alias batching** (`{ a1: x a2: x ... }` with hundreds of aliases) as resource-consumption lead (CVE-2024-39895 class); field suggestions (`__type` errors) to enumerate; try queries/mutations that take object IDs (BOLA in resolvers). One probe per technique, low volume.
 - **Postman**: search archives + `*.postman.co` / `go.postman.co` URLs for the org's public collections — they often contain internal endpoints and tokens (redact!).
 - One introspection POST per endpoint; keep request volume low.
 

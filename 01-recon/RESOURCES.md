@@ -10,7 +10,8 @@ Use this to learn the **methodology**, not to chase every new tool.
 
 ## General methodology
 
-- **Jason Haddix — The Bug Hunter's Methodology (TBHM), v4 "Recon Edition"** (NahamCon 2020 talk + continuously updated notes, jhaddix.com / GitHub mirrors). The reference recon methodology; this repo's README is built on his DEF CON 34 "Recon Hackbots Using Agent Frameworks".
+- **Jason Haddix — The Bug Hunter's Methodology (TBHM), v4 "Recon Edition"** (NahamCon 2020 talk + continuously updated notes, jhaddix.com / GitHub mirrors). The reference recon methodology: **attack-surface thinking** — expand via ASN ranges, WHOIS registrant/ns/hostnames, and **acquisition recon** (subsidiaries and recently acquired domains are often forgotten and in scope via wildcard). This repo's README is built on his DEF CON 34 "Recon Hackbots Using Agent Frameworks".
+- **AssetNote Commonspeak2** (github.com/assetnote/commonspeak2-wordlists) — wordlists generated from BigQuery datasets (content discovery + subdomains), refreshed as the web changes. Better than static lists for content discovery; use alongside SecLists.
 - **NahamSec — Resources for Beginner Bug Bounty Hunters** (github.com/nahamsec/Resources-for-Beginner-Bug-Bounty-Hunters), incl. talk list ("It's the Little Things", BSides Portland 2018).
 - **TomNomNom — "Who, What, Where, When, Wordlist"** (NahamCon 2020): the mindset of treating recon as data + wordlists.
 - **PortSwigger Web Security Academy** (portswigger.net/web-security) — the best structured foundation for what recon feeds into.
@@ -25,7 +26,9 @@ Use this to learn the **methodology**, not to chase every new tool.
 ## subdomain-discovery
 
 - **Jason Haddix's wordlists**: `all.txt` / `dns-Jhaddix.txt` — the standard brute-force base.
+- **AssetNote commonspeak2** subdomain wordlists — data-driven, current.
 - **Daniel Miessler — SecLists** (github.com/danielmiessler/SecLists), DNS Discovery section.
+- **Permutation generation**: alterx (projectdiscovery) / dnsgen — mutate found subs (`api`→`api2`, `dev-api`, …); feeds `subdomain-bruteforce`.
 - OWASP Amass user guide (github.com/owasp-amass/amass) — passive vs active modes, graph DB.
 - ProjectDiscovery docs (docs.projectdiscovery.io): subfinder provider config, dnsx, shuffledns, httpx flags.
 - 0xffsec Handbook — "Subdomain Enumeration: The Ultimate Guide" (passive → brute → permutation → resolve → vhost → takeover pipeline).
@@ -36,7 +39,7 @@ Use this to learn the **methodology**, not to chase every new tool.
 - Wayback Machine CDX API docs (web.archive.org/cdx) — what the archive actually stores.
 - Common Crawl index API docs (index.commoncrawl.org) — matchType=domain, pagination, polite crawling.
 - waymore (github.com/khast3x/waymore) — archived response *bodies*: developer comments, extra params, old links.
-- gau / waybackurls / urlfinder READMEs — which sources each one queries.
+- gau / waybackurls / urlfinder READMEs — which sources each one queries (urlfinder also covers AlienVault OTX, Common Crawl, VirusTotal).
 
 ## js-analysis
 

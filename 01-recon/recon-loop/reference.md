@@ -12,8 +12,9 @@ Load on demand.
 | VirusTotal / SecurityTrails / Censys | passive DNS, subdomains, certs | API keys |
 | AlienVault OTX | passive DNS + URLs | `otx` API |
 | URLScan | scanned hosts, tech | urlscan.io API |
-| asnmap | ASN→CIDR of resolved IPs | `go install …/asnmap/cmd/asnmap@latest` |
+| asnmap | ASN→CIDR of resolved IPs (attack-surface expansion) | `go install …/asnmap/cmd/asnmap@latest` |
 | alterx / dnsgen | permutations of found subs | 02 tools |
+| WHOIS / acquisitions | registrant ns/hostnames → sister domains; recent acquisitions often in scope via wildcard and forgotten | `whois`, SecurityTrails |
 
 ## Fixpoint criteria
 

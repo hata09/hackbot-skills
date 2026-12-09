@@ -20,6 +20,7 @@ Install/usage for content discovery tools. Load on demand.
 ## Wordlists
 
 - SecLists `Discovery/Web-Content/`: `common.txt`, `raft-small/medium/large-{directories,files}.txt`, `big.txt`; extensions list for `-x`.
+- **AssetNote commonspeak2** content wordlists (github.com/assetnote/commonspeak2-wordlists) — data-driven from BigQuery, refreshed; run a second ffuf pass with it when SecLists plateaus.
 - Sensitive-file seed list (check on every host): `/.git/HEAD`, `/.env`, `/config.php.bak`, `/backup.zip`, `/server-status`, `/phpinfo.php`, `/.DS_Store`, `/.svn/entries`, `/web.config`, `/crossdomain.xml`.
 - Archive seeds: `outputs/recon/<D>/archived-urls-filtered.txt`.
 

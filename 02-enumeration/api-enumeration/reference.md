@@ -25,6 +25,7 @@ Install/usage for API surface mapping. Load on demand.
 
 ## Practical notes
 
+- **OWASP API Security Top 10 (2023) checklist** — run per endpoint family: BOLA/IDOR on object ids; broken auth on login/token endpoints; **mass assignment** (PUT/PATCH with extra JSON props: `role`, `isAdmin`, `price`, `balance`); resource consumption (deep pagination, alias batching); function-level authz (admin routes as user); **improper inventory** (old `/api/v1` versions, `/internal`, `/debug`); unsafe consumption (SSRF via URL params).
 - **Version/prefix variation**: from `/api/v1/x` derive `/api/v2/x`, `/api/internal/x`, `/api/private/x`, `/api/beta/x` — old versions often skip authz fixes.
 - **Method variation**: try GET/OPTIONS/PUT on endpoints discovered as POST — 200-with-data on GET is a leak lead.
 - **Unauth triage**: `httpx -mc 200 -fc 401,403` over the endpoint list; 200s where the app normally 401/403s are unauth-access leads.
