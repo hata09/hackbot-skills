@@ -85,6 +85,36 @@ Nodes: `[page]`, `(action)`, `<request NN>` (links to `evidence/NN-request.md`),
 [GET /admin] ==auth bypass== admin panel (evidence/03-poc-screenshot.png)
 ```
 
+## Browser evidence (headless — no GUI needed)
+
+A headless browser runs fine on a server (no display required). Install once
+(`install-tools.sh` now does: `chromium` apt package or `playwright install chromium`).
+
+- **Screenshot a page / DOM-XSS execution proof**:
+  ```bash
+  chromium --headless --disable-gpu --screenshot=evidence/03-poc.png \
+    --window-size=1280,800 "https://app.target.com/#<img src=x onerror=alert(1)>"
+  # or with a virtual time budget so JS runs:
+  chromium --headless --disable-gpu --virtual-time-budget=5000 --dump-dom URL | grep -o 'canary[^<]*'
+  ```
+- **Scripted flows** (login → action → screenshot) with Playwright:
+  ```python
+  from playwright.sync_api import sync_playwright
+  with sync_playwright() as p:
+      b = p.chromium.launch(headless=True)
+      pg = b.new_page()
+      pg.goto("https://app.target.com/#/search?q=<payload>")
+      pg.wait_for_timeout(2000)
+      pg.screenshot(path="evidence/03-poc.png", full_page=True)
+      b.close()
+  ```
+- **Fallback when no browser binary exists** (minimal agent sandbox): keep the
+  request/response MD as primary evidence and generate a **text-rendered PNG**
+  of the raw HTTP exchange (pure-Python PNG writer) as a placeholder screenshot,
+  clearly named `NN-*.http-text.png` and noted in `flow.md` ("no browser in this
+  session"). Real screenshots come from a follow-up run with a browser.
+- katana (`-headless`) and gowitness also produce screenshots during crawling.
+
 ## Redaction rules (mandatory)
 
 - Cookies/tokens/secrets → `REDACTED` (keep header name).

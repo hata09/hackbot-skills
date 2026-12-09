@@ -19,7 +19,7 @@ if [ -n "$SUDO" ]; then
   log "apt: base packages"
   $SUDO apt update -qq
   $SUDO apt install -y -qq curl git jq unzip whois ripgrep nmap whatweb gobuster \
-    masscan hashcat python3 python3-pip python3-venv golang-go 2>/dev/null || true
+    masscan hashcat chromium python3 python3-pip python3-venv golang-go 2>/dev/null || true
   $SUDO mkdir -p /usr/share/seclists
   [ -d /usr/share/seclists/Discovery ] || $SUDO git clone --depth 1 \
     https://github.com/danielmiessler/SecLists.git /usr/share/seclists
@@ -99,7 +99,10 @@ if [ ! -d "$VENV" ]; then python3 -m venv "$VENV" 2>/dev/null || {
 }; fi
 if [ -d "$VENV" ]; then PIP="$VENV/bin/pip"; else PIP="python3 -m pip --user"; fi
 log "pip tools"
-$PIP install -q arjun sqlmap ghauri jsbeautifier jwt_tool trufflehog waymore dnsgen dirsearch cloud_enum otx-python-sdk 2>&1 | tail -1
+$PIP install -q arjun sqlmap ghauri jsbeautifier jwt_tool trufflehog waymore dnsgen dirsearch cloud_enum otx-python-sdk playwright 2>&1 | tail -1
+# browser for DOM-XSS/WS-XSS proof screenshots (headless, no GUI needed):
+[ -d "$VENV" ] && "$VENV/bin/python" -m playwright install chromium --with-deps 2>/dev/null \
+  || python3 -m playwright install chromium 2>/dev/null || true
 $PIP install -q "git+https://github.com/devanshbatham/ParamSpider.git" 2>&1 | tail -1
 
 # ── 5. cloned helper repos (python tools without pip packaging) ──────────
