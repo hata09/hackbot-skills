@@ -168,6 +168,11 @@ cat > outputs/program/juice-shop/scope.json <<'EOF'
 }
 EOF
 
+# All tools at once: ./install-tools.sh (idempotent; prebuilt binaries preferred,
+# go install fallback, pip venv for python tools, apt only with sudo). Then verify:
+#   for t in subfinder httpx katana nuclei ffuf feroxbuster arjun; do which $t; done
+# Manual/step-by-step prerequisites (if you prefer controlling each step):
+
 # core tools for a first pass — prerequisites WITHOUT root:
 # Go via official tarball, but GOROOT must NOT be ~/go (default GOPATH — extracting
 # there corrupts builds with "unsafeTraceExpWriter redeclared" errors).
