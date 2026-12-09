@@ -183,7 +183,11 @@ python3 -m pip install --user arjun paramspider   # optional, param-mining
 go install -v github.com/projectdiscovery/httpx/cmd/httpx@latest
 go install -v github.com/projectdiscovery/katana/cmd/katana@latest
 go install -v github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest
-go install -v github.com/ffuf/ffuf/v2/cmd/ffuf@latest
+# NOTE: ffuf's cmd path changed in recent releases; if `go install` fails with
+# "does not contain package .../cmd/ffuf", grab the prebuilt binary instead:
+#   curl -L https://github.com/ffuf/ffuf/releases/latest/download/ffuf_2.3.0_linux_amd64.tar.gz \
+#     | tar xz -C ~/bin ffuf  (adjust version/arch)
+go install -v github.com/ffuf/ffuf/v2/cmd/ffuf@latest || true
 go install github.com/tomnomnom/waybackurls@latest
 go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
 # pip-based (param-mining, optional):
