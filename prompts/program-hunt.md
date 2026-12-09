@@ -38,7 +38,10 @@ Run the pipeline per FLOW.md:
    evidence quality, forbidden techniques.
 6. **chain-hunt** on confirmed findings — foothold→pivot reasoning, attack-path graphs
    (`outputs/vulns/<D>/chains.md` + `chain-leads.json`), last-link-only PoC, severity =
-   end-of-chain impact.
+   end-of-chain impact. Then **chain-discovery** — deep per-finding reflection + public
+   writeup/exploit corpus search (HackTricks, PayloadsAllTheThings, H1 reports, CVEs for
+   the fingerprinted versions) to discover unproposed chains; link-by-link feasibility
+   validation → `outputs/vulns/<D>/chain-discovery.md` + `discovered-chains.json`.
 7. **report-write + evidence-capture** per confirmed finding (incl. chains) →
    `outputs/report/<slug>/<id>/{report.md, flow.md, evidence/}` — submission-ready.
 

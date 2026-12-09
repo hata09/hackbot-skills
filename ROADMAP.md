@@ -51,6 +51,7 @@ Phase doc: `02-enumeration/RESOURCES.md` — curated best-in-field resources for
 - ● `config/cache-attacks` — sub-skill of `misconfig-hunt`: web cache deception + poisoning (unkeyed inputs, cloaking, fat GET).
 - ● `disclosure/info-leak` — sensitive data exposure, secrets in responses/bundles.
 - ● `chaining/chain-hunt` — post-finding reflection: foothold→pivot, attack-path graphs (ASCII), chain leads with end-of-chain severity.
+- ● `chaining/chain-discovery` — deep per-finding reflection + search of public writeup/exploit corpora (HackTricks, PayloadsAllTheThings, H1 reports, CVEs) to DISCOVER chains nobody proposed; link-by-link feasibility validation, rejected chains logged with reason.
 
 ## 04-reporting
 - ● `triage-findings` — validate leads, eliminate false positives, deduplicate.

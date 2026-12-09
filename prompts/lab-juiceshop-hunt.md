@@ -36,6 +36,10 @@ Do IN ORDER:
 7. **chain-hunt** on the confirmed findings — for each one ask "what does this unlock?",
    build ASCII attack-path graphs (`outputs/vulns/127.0.0.1:3000/chains.md` +
    `chain-leads.json`), prove only the last link, severity = end-of-chain impact.
+   Then **chain-discovery**: deep per-finding reflection + search of public writeup/exploit
+   corpora (HackTricks, PayloadsAllTheThings, H1 disclosed reports, CVEs matching the
+   fingerprinted stack) to find chains nobody proposed; validate link-by-link feasibility
+   (in scope? technique allowed? reachable?) → `chain-discovery.md` + `discovered-chains.json`.
 8. **report-write + evidence-capture** per confirmed finding (incl. chains) →
    `outputs/report/juice-shop/<id>/{report.md, flow.md, evidence/NN-request.md, NN-response.md, NN-*.png}`.
 
