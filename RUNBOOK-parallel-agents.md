@@ -185,7 +185,9 @@ source ~/.bashrc && go env GOROOT GOPATH   # the two must differ
 export PIP_BREAK_SYSTEM_PACKAGES=1
 curl -sS https://bootstrap.pypa.io/get-pip.py -o /tmp/get-pip.py \
   && python3 /tmp/get-pip.py --user
-python3 -m pip install --user arjun paramspider   # optional, param-mining
+python3 -m pip install --user arjun
+# paramspider is NOT on PyPI under that name — install from its GitHub repo:
+python3 -m pip install --user git+https://github.com/devanshbatham/ParamSpider.git   # optional, param-mining
 # then the tools:
 go install -v github.com/projectdiscovery/httpx/cmd/httpx@latest
 go install -v github.com/projectdiscovery/katana/cmd/katana@latest
@@ -198,7 +200,9 @@ go install -v github.com/ffuf/ffuf/v2/cmd/ffuf@latest || true
 go install github.com/tomnomnom/waybackurls@latest
 go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
 # pip-based (param-mining, optional):
-python3 -m pip install --user arjun paramspider
+python3 -m pip install --user arjun
+# paramspider is NOT on PyPI under that name — install from its GitHub repo:
+python3 -m pip install --user git+https://github.com/devanshbatham/ParamSpider.git
 # ALTERNATIVE without Go at all: download prebuilt binaries from each tool's GitHub
 # releases page (projectdiscovery/httpx, ffuf/ffuf, ...) into ~/bin and export PATH=$HOME/bin:$PATH
 
