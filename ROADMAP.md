@@ -15,6 +15,7 @@ Phase doc: `00-program-rules/RESOURCES.md`. Output contract: `outputs/program/<s
 - ● `js-analysis` — JS analysis: endpoints (live/historical/unauthed), params, APIs, secrets, vulnerable functions, tech stack. Output: MD report + curl commands.
 - ● `historical-recon` — wayback/web archive mining for forgotten endpoints and parameters.
 - ● `tech-fingerprint` — detect tech stack, versions, known components, misconfigurations.
+- ● `recon-loop` — iterative recon/enum until fixpoint: mine results for new seeds (permutations, Chaos/OTX/VT/CT-deep, ASN, JS vocabulary), scope-check, re-run new surface only; advanced sources in its reference.md.
 - ● `subdomain-bruteforce` — sub-skill of `subdomain-discovery`: active DNS brute force (wordlists, permutations, wildcard filtering, rate limits).
 - ● `archive-deep-mine` — sub-skill of `historical-recon`: deep archive mining (waymore bodies, Common Crawl paging, OTX, archive-vs-live diff).
 - ● `js-secret-hunt` — sub-skill of `js-analysis`: secret extraction from JS with mandatory redaction.

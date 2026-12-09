@@ -222,7 +222,30 @@ Expected artifacts: `outputs/recon/127.0.0.1:3000/tech-fingerprint.json`,
 `outputs/vulns/127.0.0.1:3000/<family>-leads.json`,
 `outputs/report/juice-shop/<id>/{report.md,flow.md,evidence/}`.
 
-## 7. Safety checklist (official programs)
+## 7. CLI permissions: allow-all on labs, safeguards everywhere
+
+On a **lab**, silence the constant approval prompts in Vibe (`~/.vibe/config.toml`):
+allow the tools your agents need, and keep explicit safeguards for the dangerous
+class of actions — never blanket-disable review on a real program:
+
+```toml
+# lab profile: allow execution tools, keep hard stops
+[permissions]
+"shell" = "allow"            # agents run tools without asking (lab only!)
+"file_write" = "allow"
+"web_fetch" = "allow"
+# safeguards that still trigger:
+"shell:git push" = "ask"
+"shell:git * --force*" = "deny"
+"shell:rm -rf*" = "deny"
+"shell:curl * | sh" = "ask"
+```
+
+Semantic safeguard stays regardless of CLI permissions: every action still passes
+`scope-guard` (`scope.json`) — CLI permissions are UX, scope is policy. On official
+programs, keep `shell` at `ask` for anything outside `outputs/` and `notes/`.
+
+## 8. Safety checklist (official programs)
 
 - [ ] Policy loaded via onboarding prompt; `scope.json` has `scope_date`, wildcards, exclusions.
 - [ ] `custom_headers` (mandated User-Agent) applied by every agent to every request.

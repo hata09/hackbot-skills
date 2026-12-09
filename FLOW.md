@@ -34,8 +34,10 @@ at a time, and lets the output contracts carry the context — no re-fetching.
 1. **Always start with 00**: `scope-guard` (load policy → `scope.json`, custom headers,
    rate limits) then `policy-summarize` (→ checklist). Refuse anything out of scope.
 2. **Apply `custom_headers` + `rate_limits` to every tool invocation**, all session.
-3. Run 01 in order (passive → subdomains → historical → js → tech); each consumes the
-   previous outputs. Append-only `notes/session-<date>.md` — never re-run a logged step.
+3. Run 01 in order (passive → subdomains → historical → js → tech), then **loop**
+   with `recon-loop` until fixpoint (each pass's results become the next seeds);
+   each skill consumes the previous outputs. Append-only `notes/session-<date>.md` —
+   never re-run a logged step.
 4. Run 02 on `live-hosts.txt`; 03 consumes 01+02 outputs per each skill's Inputs line;
    leads use the lead schema (DESIGN.md: score, auth_required, confidence, next_skill).
 5. Run 04: triage all leads → confirmed findings get a report folder with evidence
