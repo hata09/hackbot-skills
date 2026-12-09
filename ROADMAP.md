@@ -63,9 +63,9 @@ Phase doc: `04-reporting/RESOURCES.md`. Output contract: `outputs/report/<progra
 - ● `xss/stored-xss` — persistence points (profiles, comments, uploads, import/export)
 - ● `access-control/csrf` — token flaws, SameSite, method override
 - ● `injection/path-traversal` — encodings, filters, php://filter wrappers
-- ☐ `injection/nosqli` — Mongo operators, JSON bodies
-- ☐ `injection/xxe` — external/parameter entities, OOB
-- ☐ `authentication/oauth` — redirect_uri, state, code reuse, linking
+- ● `injection/nosqli` — Mongo operators ($ne/$gt/$regex/$where), JSON bodies + param style, auth bypass, blind extraction
+- ● `injection/xxe` — external/parameter entities, in-band file read, blind OOB via external DTD, SSRF variant, SVG/SAML/SOAP sinks
+- ● `authentication/oauth` — redirect_uri validation, state, code reuse, PKCE, implicit flow, account linking
 - ☐ `config/request-smuggling` — CL.TE/TE.CL desync
 - ☐ `xss/prototype-pollution` — client-side gadgets → DOM XSS
 - ☐ `xss/websocket-xss` — WS messages → DOM sinks, CSWSH
