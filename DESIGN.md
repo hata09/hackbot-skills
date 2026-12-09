@@ -71,12 +71,12 @@ Adapted from Haddix's skill design workflow:
   Scoring rubric (0-100): `auth_required=none` on a sensitive path +30; admin/debug/legacy
   surface +25; leaked spec/secret +25; unauth 200 where 401/403 expected +20; wildcard or
   third-party leftover +5. `confidence` = how directly the evidence proves it.
-- **No bloat:** keep `SKILL.md` lean — target ≤ ~120 lines (hard split at ~500, see
-  threshold below). Only `name` + `description` are injected at discovery time, so the
-  description must carry the trigger phrases. Deep detail belongs in `reference.md` /
-  `examples.md` (loaded on demand) or in a dedicated **sub-skill** that the main skill
-  invokes by name (e.g. `subdomain-discovery` → `subdomain-bruteforce`). Never pad a
-  SKILL.md with tool man-pages or long examples.
+- **No bloat:** keep `SKILL.md` lean — operational limit **30-35 lines** (hard split at
+  ~500, see threshold below). Past 30-35 lines, move the surplus into `reference.md` /
+  `examples.md` (loaded on demand) or into a dedicated **sub-skill** that the main skill
+  invokes by name (e.g. `subdomain-discovery` → `subdomain-bruteforce`). Only `name` +
+  `description` are injected at discovery time, so the description must carry the
+  trigger phrases. Never pad a SKILL.md with tool man-pages or long examples.
 
 ## 5. Naming
 
