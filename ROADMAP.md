@@ -60,9 +60,9 @@ Phase doc: `04-reporting/RESOURCES.md`. Output contract: `outputs/report/<progra
 
 ## Planned (gap analysis vs PortSwigger all-topics — see 03-vulnerabilities/GAPS.md)
 
-- ☐ `xss/stored-xss` — persistence points (profiles, comments, uploads, import/export)
-- ☐ `access-control/csrf` — token flaws, SameSite, method override
-- ☐ `injection/path-traversal` — encodings, filters, php://filter wrappers
+- ● `xss/stored-xss` — persistence points (profiles, comments, uploads, import/export)
+- ● `access-control/csrf` — token flaws, SameSite, method override
+- ● `injection/path-traversal` — encodings, filters, php://filter wrappers
 - ☐ `injection/nosqli` — Mongo operators, JSON bodies
 - ☐ `injection/xxe` — external/parameter entities, OOB
 - ☐ `authentication/oauth` — redirect_uri, state, code reuse, linking
