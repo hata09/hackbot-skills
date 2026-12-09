@@ -18,6 +18,13 @@ cmd=$(printf '%s' "$payload" | jq -r '.tool_input.command // empty' 2>/dev/null)
 cwd=$(printf '%s' "$payload" | jq -r '.cwd // empty' 2>/dev/null)
 [ -z "$cmd" ] && exit 0
 
+# Hard deny: destructive commands are refused even under auto-approve
+# (auto-approve skips allowlists/denylists, so the hook is the real guard).
+if printf '%s' "$cmd" | grep -qE 'rm -rf|rm -fr|git push --force|git push -f|git reset --hard|git clean -fd|(^|[^a-z])sudo |mkfs|dd if=|shutdown|reboot|docker rm|docker system prune|chmod -R 777|> /dev/sd'; then
+  printf '{"decision":"deny","reason":"destructive command blocked by scope-guard hook"}'
+  exit 0
+fi
+
 # find the active program scope
 scope_file=$(ls "$cwd"/outputs/program/*/scope.json 2>/dev/null | head -1)
 [ -z "$scope_file" ] && exit 0   # no program declared yet -> pass (onboarding phase)

@@ -7,8 +7,12 @@
 # Goal: no permission prompts during hunting runs, while keeping hard safeguards
 # on destructive actions. Destructive/sensitive operations still ask or are denied.
 
-# Smart-approve: a classifier auto-runs calls it judges safe; only risky ones prompt.
-default_approval_policy = "smart-approve"
+# Lab mode: auto-approve everything. NOTE: dynamic shell (for loops, $(...),
+# variable expansion) bypasses allowlists AND permission=always, so only
+# auto-approve removes those prompts. Safeguards live in the pre_tool hook
+# (.vibe/hooks.toml -> .vibe/scope-guard-hook.sh): out-of-scope hosts AND
+# destructive commands are denied there, regardless of the approval policy.
+default_approval_policy = "auto-approve"
 
 [tools.bash]
 # Lab mode: no prompts on shell at all. The denylist below + sensitive_file_patterns
