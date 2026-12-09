@@ -147,7 +147,52 @@ If the program caps at `global_rps: 50` and you run 4 agents, each agent gets
 4. Run `report-write` + `evidence-capture` per confirmed finding.
 5. Re-run `session-resume` to produce the session brief for the next round.
 
-## 6. Safety checklist (official programs)
+## 6. Quickstart — single-host lab (OWASP Juice Shop on 127.0.0.1:3000)
+
+```bash
+# on the machine where the lab listens (or locally via your SSH reverse tunnel)
+git clone <hackbot-skills-remote> juice-shop && cd juice-shop
+./setup-skills.sh
+
+mkdir -p outputs/program/juice-shop outputs/recon outputs/enumeration outputs/vulns outputs/report notes
+cat > outputs/program/juice-shop/scope.json <<'EOF'
+{
+  "program": "juice-shop", "policy_url": "local lab (OWASP Juice Shop)",
+  "scope_date": "2026-01-01",
+  "in_scope": [{ "asset": "127.0.0.1:3000", "type": "host" }, { "asset": "localhost:3000", "type": "host" }],
+  "out_of_scope": [], "exclusions": [],
+  "rate_limits": { "global_rps": 1000, "scanner_rps": 200, "per_host_rps": 200, "burst": 50, "note": "local lab" },
+  "custom_headers": { "User-Agent": "hackbot-lab-test (local lab)" },
+  "forbidden_techniques": [], "testing_rules": { "accounts": "self-register on the lab" },
+  "safe_harbor": "authorized local lab", "loaded_at": "2026-01-01T00:00:00Z"
+}
+EOF
+
+# core tools for a first pass (Go >= 1.22 first)
+go install -v github.com/projectdiscovery/httpx/cmd/httpx@latest
+go install -v github.com/projectdiscovery/katana/cmd/katana@latest
+go install -v github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest
+go install -v github.com/ffuf/ffuf/v2/cmd/ffuf@latest
+go install github.com/tomnomnom/waybackurls@latest
+go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
+
+# single-host lab flow (skip subdomain discovery): seed live-hosts, then run skills
+mkdir -p outputs/recon/127.0.0.1:3000
+echo "http://127.0.0.1:3000" > outputs/recon/127.0.0.1:3000/live-hosts.txt
+
+vibe   # then, in the session:
+#  "run session-resume, then tech-fingerprint, app-mapping, content-discovery,
+#   param-mining, api-enumeration on http://127.0.0.1:3000 (scope: juice-shop)"
+# then spawn vuln-hunter agents per family on the same clone (section 3b),
+# finally triage-findings + report-write -> outputs/report/juice-shop/
+```
+
+Expected artifacts: `outputs/recon/127.0.0.1:3000/tech-fingerprint.json`,
+`outputs/enumeration/127.0.0.1:3000/{app-map.json,api-endpoints.txt,params-all.txt}`,
+`outputs/vulns/127.0.0.1:3000/<family>-leads.json`,
+`outputs/report/juice-shop/<id>/{report.md,flow.md,evidence/}`.
+
+## 7. Safety checklist (official programs)
 
 - [ ] Policy loaded via onboarding prompt; `scope.json` has `scope_date`, wildcards, exclusions.
 - [ ] `custom_headers` (mandated User-Agent) applied by every agent to every request.
