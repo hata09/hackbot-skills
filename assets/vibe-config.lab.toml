@@ -1,0 +1,38 @@
+# assets/vibe-config.lab.toml — project-local Vibe config for LAB / authorized-testing repo copies.
+#
+# Installed by setup-skills.sh as .vibe/config.toml inside the per-program repo copy.
+# The folder must be trusted by Vibe (interactive prompt on first launch, or
+# `vibe --trust`, or /trusted-folders) for project-local config to load.
+#
+# Goal: no permission prompts during hunting runs, while keeping hard safeguards
+# on destructive actions. Destructive/sensitive operations still ask or are denied.
+
+# Smart-approve: a classifier auto-runs calls it judges safe; only risky ones prompt.
+default_approval_policy = "smart-approve"
+
+[tools.bash]
+# Hunting tool classes auto-approved. Anything outside these still asks.
+allowlist_extra = [
+  "curl *", "wget *", "ffuf *", "feroxbuster *", "gobuster *", "dirsearch *",
+  "katana *", "httpx *", "nuclei *", "naabu *", "subfinder *", "amass *", "dnsx *",
+  "shuffledns *", "gau *", "waybackurls *", "urlfinder *", "waymore *", "subjs *",
+  "arjun *", "x8 *", "paramspider *", "sqlmap *", "ghauri *", "commix *", "dalfox *",
+  "graphql-cop *", "asnmap *", "chaos *", "interactsh-client *", "gitleaks *",
+  "trufflehog *", "jwt_tool *", "git-dumper *", "subzy *", "subjack *", "hashcat *",
+  "gowitness *", "whatweb *", "wappalyzer *", "nmap *", "masscan *",
+  "jq *", "grep *", "rg *", "ls *", "cat *", "head *", "tail *", "wc *", "find *",
+  "anew *", "qsreplace *", "gf *", "alterx *", "dnsgen *", "python3 *", "pip *",
+  "chromium *", "google-chrome *", "playwright *", "wscat *", "docker ps *", "docker logs *"
+]
+# Hard safeguards: these ALWAYS prompt or are refused, even in smart-approve.
+denylist = [
+  "rm -rf *", "rm -fr *", "git push --force *", "git push -f *", "git reset --hard *",
+  "git clean -fd *", "sudo *", "mkfs*", "dd *", "shutdown *", "reboot *",
+  "docker rm *", "docker system prune *", "> /dev/sd*", "chmod -R 777 *"
+]
+# .env and friends always require approval to read, even allowlisted commands.
+# (sensitive_file_patterns default already covers the .env family — do not empty it.)
+
+# Project-local skills (symlinked by setup-skills.sh into .agents/skills/) are picked
+# up automatically; this just makes it explicit if the layout changes.
+# skill_paths = [".agents/skills"]
