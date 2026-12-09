@@ -58,6 +58,21 @@ Phase doc: `02-enumeration/RESOURCES.md` — curated best-in-field resources for
 
 Phase doc: `04-reporting/RESOURCES.md`. Output contract: `outputs/report/<program-slug>/<finding-id>/{report.md, flow.md, evidence/}` + `triage.md`/`triaged-findings.json`.
 
+## Planned (gap analysis vs PortSwigger all-topics — see 03-vulnerabilities/GAPS.md)
+
+- ☐ `xss/stored-xss` — persistence points (profiles, comments, uploads, import/export)
+- ☐ `access-control/csrf` — token flaws, SameSite, method override
+- ☐ `injection/path-traversal` — encodings, filters, php://filter wrappers
+- ☐ `injection/nosqli` — Mongo operators, JSON bodies
+- ☐ `injection/xxe` — external/parameter entities, OOB
+- ☐ `authentication/oauth` — redirect_uri, state, code reuse, linking
+- ☐ `config/request-smuggling` — CL.TE/TE.CL desync
+- ☐ `xss/prototype-pollution` — client-side gadgets → DOM XSS
+- ☐ `xss/websocket-xss` — WS messages → DOM sinks, CSWSH
+- ☐ `injection/deserialization` — gadget chains, read-only proof
+- ☐ GraphQL attack skill (introspection abuse, batching, resolver injection)
+- ☐ host-header attacks (password-reset poisoning, cache)
+
 ## Notes
 - Splitting is expected: any family growing beyond one bug class must be cut down.
 - Each vulnerability skill consumes enumeration outputs (endpoint inventories, param lists) and produces `notes/` entries + leads.
