@@ -26,5 +26,23 @@ Harness loading: Vibe sub-agents, OpenCode `agents` (opencode.json), Claude Code
 `.claude/agents/` — copy/adapt the file, set the model alias, point skills at the
 program repo's `.agents/skills/` (created by `setup-skills.sh`).
 
+## Model selection matters — route by role
+
+Model choice changes results: reasoning depth drives vuln chaining and false-positive
+filtering; tool-use reliability drives whether recon pipelines actually run; context
+window drives how much JS/recon output an agent can hold; cost/latency drives how many
+parallel agents you can afford.
+
+| Agent role | What matters | Typical pick |
+|---|---|---|
+| recon / enumeration (recon-agent, enumeration-agent) | tool-call reliability, speed, cost — volume work | fast/cheap model (e.g. mistral-small/medium, haiku-class) |
+| vuln hunters (vuln-hunter-agent) | reasoning, chaining, careful scope adherence | strongest reasoning model you have (large/sonnet-class) |
+| triage / report (triage-report-agent) | precision, CVSS judgment, redaction discipline | strongest reasoning model |
+| js-analysis heavy parsing | big context window for bundles | model with largest context |
+
+Rule of thumb: spend your best model on 03/04 (hunting, triage, reporting), not on
+01/02 volume work. Measure on a lab first: same lab, two models, compare
+confirmed-findings count and FP rate before rolling out.
+
 Files: `_template.md` (copy this), `recon-agent.md`, `enumeration-agent.md`,
 `vuln-hunter-agent.md` (one instance per OWASP family), `triage-report-agent.md`.
