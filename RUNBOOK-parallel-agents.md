@@ -168,13 +168,24 @@ cat > outputs/program/juice-shop/scope.json <<'EOF'
 }
 EOF
 
-# core tools for a first pass (Go >= 1.22 first)
+# core tools for a first pass — prerequisites WITHOUT root:
+# Go >= 1.22 via official tarball (apt's golang-go is 1.21 = too old)
+cd /tmp && curl -LO https://go.dev/dl/go1.23.4.linux-amd64.tar.gz \
+  && tar -C "$HOME" -xzf go1.23.4.linux-amd64.tar.gz \
+  && echo 'export PATH=$HOME/go/bin:$PATH' >> ~/.bashrc && source ~/.bashrc
+# pip without root
+python3 -m ensurepip --user 2>/dev/null || true
+# then the tools:
 go install -v github.com/projectdiscovery/httpx/cmd/httpx@latest
 go install -v github.com/projectdiscovery/katana/cmd/katana@latest
 go install -v github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest
 go install -v github.com/ffuf/ffuf/v2/cmd/ffuf@latest
 go install github.com/tomnomnom/waybackurls@latest
 go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
+# pip-based (param-mining, optional):
+python3 -m pip install --user arjun paramspider
+# ALTERNATIVE without Go at all: download prebuilt binaries from each tool's GitHub
+# releases page (projectdiscovery/httpx, ffuf/ffuf, ...) into ~/bin and export PATH=$HOME/bin:$PATH
 
 # single-host lab flow (skip subdomain discovery): seed live-hosts, then run skills
 mkdir -p outputs/recon/127.0.0.1:3000
