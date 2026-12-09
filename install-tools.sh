@@ -19,7 +19,7 @@ if [ -n "$SUDO" ]; then
   log "apt: base packages"
   $SUDO apt update -qq
   $SUDO apt install -y -qq curl git jq unzip whois ripgrep nmap whatweb gobuster \
-    masscan python3 python3-pip python3-venv golang-go 2>/dev/null || true
+    masscan hashcat python3 python3-pip python3-venv golang-go 2>/dev/null || true
   $SUDO mkdir -p /usr/share/seclists
   [ -d /usr/share/seclists/Discovery ] || $SUDO git clone --depth 1 \
     https://github.com/danielmiessler/SecLists.git /usr/share/seclists
@@ -50,6 +50,10 @@ github.com/projectdiscovery/naabu/v2/cmd/naabu@latest
 github.com/projectdiscovery/shuffledns/cmd/shuffledns@latest
 github.com/projectdiscovery/urlfinder/cmd/urlfinder@latest
 github.com/projectdiscovery/alterx/cmd/alterx@latest
+github.com/projectdiscovery/asnmap/cmd/asnmap@latest
+github.com/projectdiscovery/chaos-client/cmd/chaos@latest
+github.com/projectdiscovery/interactsh/cmd/interactsh-client@latest
+github.com/doyensec/graphql-cop@latest
 github.com/rverton/webanalyze/cmd/webanalyze@latest
 github.com/owasp-amass/amass/v4/...@master
 github.com/tomnomnom/assetfinder@latest
@@ -95,7 +99,7 @@ if [ ! -d "$VENV" ]; then python3 -m venv "$VENV" 2>/dev/null || {
 }; fi
 if [ -d "$VENV" ]; then PIP="$VENV/bin/pip"; else PIP="python3 -m pip --user"; fi
 log "pip tools"
-$PIP install -q arjun sqlmap jsbeautifier jwt_tool trufflehog waymore dnsgen dirsearch cloud_enum otx-python-sdk 2>&1 | tail -1
+$PIP install -q arjun sqlmap ghauri jsbeautifier jwt_tool trufflehog waymore dnsgen dirsearch cloud_enum otx-python-sdk 2>&1 | tail -1
 $PIP install -q "git+https://github.com/devanshbatham/ParamSpider.git" 2>&1 | tail -1
 
 # ── 5. cloned helper repos (python tools without pip packaging) ──────────
@@ -107,14 +111,19 @@ clone x commix https://github.com/commixproject/commix.git
 clone x kite https://github.com/Assetnote/kite.git
 clone x massdns https://github.com/blechschmidt/massdns.git
 clone x subzy https://github.com/lucciia/subzy.git
+clone x subjack https://github.com/haccer/subjack.git
 clone x git-dumper https://github.com/internetwache/GitDumper.git
+clone x graphw00f https://github.com/doyensec/graphw00f.git
+# Burp BApp Store (manual, not scriptable): Autorize, GAP, Turbo Intruder, InQL, Collaborator client
 
 # ── 6. summary ──────────────────────────────────────────────────────────
 log "verification"
 export PATH="$BIN:$GOPATH/bin:$PATH"
+have nuclei && nuclei -update-templates -silent 2>/dev/null
 for t in subfinder amass httpx dnsx katana nuclei naabu shuffledns urlfinder ffuf feroxbuster \
-         gau waybackurls assetfinder gf qsreplace anew subjs alterx webanalyze puredns gitleaks \
-         gowitness x8 arjun sqlmap jwt_tool trufflehog waymore paramspider nmap whatweb gobuster masscan; do
+         gau waybackurls assetfinder gf qsreplace anew subjs alterx asnmap chaos interactsh-client \
+         graphql-cop webanalyze puredns gitleaks gowitness x8 arjun sqlmap ghauri jwt_tool \
+         trufflehog waymore paramspider nmap whatweb gobuster masscan hashcat; do
   have "$t" && echo "OK  $t" || echo "MISSING  $t"
 done
 echo
